@@ -20,8 +20,6 @@ body {margin:0; height:100dvh; display:grid; place-items:center; overflow:hidden
   container-type:size; isolation:isolate; background:#868c45;
 }
 #bosque {position:absolute; width:100%; height:100%; inset:0}
-#mundo[data-vista="portada"] {background:#211b29}
-#mundo[data-vista="portada"] #bosque {visibility:hidden}
 canvas,img {image-rendering:pixelated}
 #nibu {
   position:absolute; z-index:1; width:14%; left:50%; top:28%; transform:translateX(-50%);
