@@ -6,7 +6,7 @@
   font-display:swap;
 }
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --tinta:#351325;
   --borde:#7b1535;
   --rosa:#f6b9cf;
