@@ -200,9 +200,9 @@ class InterfazNibuland {
         </button>
       </div></div>
       ${this.#dialogo(etapa === "vacio" ?
-        "Puedes cosechar alimento o usar una semilla para sembrar una planta." :
+        "Usa una semilla para sembrar una planta." :
         etapa === "planta" ? "¡Tu planta está lista para cosechar!" : "Tu planta está creciendo. Puedes volver más tarde.")}
-      ${this.#volver("bosque")}<div class="bolsa-huerto">${this.boton("Cosechar", "abrir-cosechas")}${this.boton("Bolsa", "libro")}</div>`;
+      ${this.#volver("bosque")}<div class="bolsa-huerto">${this.boton("Bolsa", "libro")}</div>`;
   }
 
   #limpieza(partida) {

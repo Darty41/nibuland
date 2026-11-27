@@ -101,7 +101,7 @@ button:disabled {opacity:.55; cursor:default}
 .dialogo .retrato-original {width:5.7em; height:5.7em; object-fit:contain}
 .dialogo p {margin:0; flex:1; min-height:5em; font-size:.92em}
 .volver {position:absolute; left:5%; bottom:5%}
-.bolsa-huerto {position:absolute; right:5%; bottom:5%; display:flex; gap:.35em}
+.bolsa-huerto {position:absolute; right:5%; bottom:5%}
 .parcela-huerto {top:66%; display:flex; align-items:center; justify-content:center; gap:.65em}
 .parcela-huerto img {display:block; width:clamp(2.4rem,6cqw,5.25rem); height:clamp(2.4rem,6cqw,5.25rem); object-fit:contain}
 .semillas-huerto {

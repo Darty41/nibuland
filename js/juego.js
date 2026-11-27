@@ -56,12 +56,6 @@ class JuegoNibuland {
       this.#partida.evolucionar();
       this.#vista = "evolucion-lista";
     },
-    "abrir-cosechas": () => {
-      if (this.#vista !== "cultivo") return;
-      const opciones = Object.entries(CULTIVOS).map(([id, { nombre }]) =>
-        this.#interfaz.boton(nombre[0].toUpperCase() + nombre.slice(1), `cosechar-${id}`));
-      this.#interfaz.mostrarModal("Cosechar", "", opciones.join("") + this.#interfaz.boton("Cerrar", "cerrar"));
-    },
     sembrar: () => {
       if (this.#vista !== "cultivo") return;
       if (this.#partida.durmiendo) this.#aviso("Nibu está dormido", "Podrá sembrar al despertar.");
@@ -269,12 +263,7 @@ class JuegoNibuland {
     const [operacion, id] = accion.split("-");
     if (!Object.hasOwn(CULTIVOS, id)) return;
 
-    const cultivo = CULTIVOS[id];
     switch (operacion) {
-      case "cosechar":
-        this.#interfaz.mostrarModal(`¡Cosechaste ${cultivo.nombre}!`, `Alimento +${cultivo.cantidad}% · ¿Se lo das a Nibu?`,
-          this.#interfaz.boton("Dar a Nibu", `dar-${id}`) + this.#interfaz.boton("Guardar", `guardar-${id}`));
-        break;
       case "guardar":
         this.#partida.guardarCosecha(id);
         break;
