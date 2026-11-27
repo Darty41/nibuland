@@ -1,0 +1,293 @@
+@font-face {
+  font-family:"Pixelify Sans";
+  src:url("../assets/PixelifySans.ttf") format("truetype");
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+}
+:root {
+  color-scheme: light;
+  --tinta:#351325;
+  --borde:#7b1535;
+  --rosa:#f6b9cf;
+  --luz:#ffe4ed;
+  font-family:"Trebuchet MS",system-ui,sans-serif;
+}
+* {box-sizing:border-box}
+body {margin:0; height:100dvh; display:grid; place-items:center; overflow:hidden; background:#211b29; color:var(--tinta)}
+#mundo {
+  width:min(100vw,177.7778dvh); aspect-ratio:16/9; position:relative; overflow:hidden;
+  container-type:size; isolation:isolate; background:#868c45;
+}
+#bosque {position:absolute; width:100%; height:100%; inset:0}
+canvas,img {image-rendering:pixelated}
+#nibu {
+  position:absolute; z-index:1; width:14%; left:50%; top:28%; transform:translateX(-50%);
+  animation:flotar 3s steps(5,end) infinite alternate;
+}
+@keyframes flotar {to {translate:0 -5px}}
+#mundo[data-vista="portada"] #nibu {top:27%}
+#mundo[data-vista="cultivo"] #nibu {top:31%}
+#mundo[data-vista="album"] #nibu {visibility:hidden}
+#interfaz {position:absolute; inset:0; z-index:2; font-size:clamp(12px,1.2cqw,24px)}
+h1 {
+  position:absolute; margin:0; width:100%; top:9%; text-align:center; color:#fff1e3;
+  font:bold 9.3cqw/1 Georgia,serif; letter-spacing:-.055em;
+  -webkit-text-stroke:.018em #501329;
+  text-shadow:.03em .03em #6d1430,-.03em .03em #6d1430,.05em .08em #7a1234,-.04em .08em #751432,0 .12em #371326;
+}
+h1.con-logo {top:13.5%}
+h1.con-logo img {display:block; width:40%; height:auto; margin-inline:auto; image-rendering:pixelated}
+h1.con-logo span {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+button {
+  color:var(--tinta); font:inherit; font-weight:700;
+  cursor:pointer; min-height:36px; padding:.48em .72em;
+  border:3px solid var(--borde); border-radius:10px 8px 9px 7px;
+  background:var(--rosa); box-shadow:inset 2px 2px var(--luz),inset -2px -2px #dc799e,0 3px #411628;
+}
+button:hover {background:#ffdae7}
+button:active {transform:translateY(2px); box-shadow:inset 2px 2px var(--luz)}
+button:focus-visible {outline:3px solid #fff6ab; outline-offset:3px}
+.decorado {
+  --alto-boton:clamp(36px,3.5cqw,68px);
+  --extremo:calc(var(--alto-boton) * .51064);
+  --arte-boton:url("../assets/boton-normal.png");
+  display:inline-grid; place-items:center;
+  min-height:var(--alto-boton);
+  padding:.1em .42em .23em;
+  white-space:nowrap;
+  font:400 clamp(12px,1.2cqw,23px)/1 "Pixelify Sans",system-ui,sans-serif;
+  color:#241929;
+  border:solid transparent;
+  border-width:0 var(--extremo);
+  border-radius:0;
+  border-image:var(--arte-boton) 0 48 fill / 0 var(--extremo) stretch;
+  box-shadow:none;
+  background:none;
+  image-rendering:pixelated;
+}
+.decorado:hover:not(:disabled) {--arte-boton:url("../assets/boton-sobre.png"); background:none}
+.decorado:active:not(:disabled) {
+  --arte-boton:url("../assets/boton-pulsado.png");
+  transform:none;
+  box-shadow:none;
+}
+.decorado:active:not(:disabled) .etiqueta-boton {transform:translateY(calc(var(--alto-boton) * .085))}
+button:disabled {opacity:.55; cursor:default}
+.centro {position:absolute; left:50%; transform:translateX(-50%)}
+.portada {top:61%; display:grid; gap:.85em; justify-items:center; white-space:nowrap}
+.panel {background:var(--rosa); border:2px solid #d684a4; box-shadow:inset 2px 2px var(--luz),4px 4px #a94e73; padding:.9em}
+.hud {top:2.2%; display:flex; gap:.85em; text-align:center; padding:.45em .85em; font-size:1.12em}
+.hud span {display:grid; min-width:2.3em}
+.hud b {font-size:2em; line-height:1.3}
+.hud b img {display:block; width:1.18em; height:1.18em; object-fit:contain; margin-inline:auto}
+.visita,.pausa {position:absolute; top:3.5%}
+.visita {
+  right:calc(50% + 10.2em); width:clamp(44px,4.25cqw,82px);
+  display:grid; place-items:center; padding:.12em;
+  border:0; background:none; box-shadow:none;
+}
+.visita img {width:87%; height:auto; display:block}
+.visita:hover,.visita:active {background:none; box-shadow:none}
+.visita:hover img {filter:brightness(1.09)}
+.visita .aviso-visita {
+  position:absolute; top:-7%; right:0; display:grid; place-items:center;
+  width:1.45em; height:1.45em; border-radius:50%; background:#830a29; color:#ffe6ef;
+  font:400 .82em/1 "Pixelify Sans",sans-serif;
+}
+.pausa {right:2%}
+.acciones {top:64%; display:flex; flex-wrap:wrap; justify-content:center; gap:.7em; width:min(32em,48%);}
+.dialogo {bottom:3%; display:flex; align-items:center; gap:.8em; width:min(29em,61%);}
+.dialogo .retrato-original {width:5.7em; height:5.7em; object-fit:contain}
+.dialogo p {margin:0; flex:1; min-height:5em; font-size:.92em}
+.volver {position:absolute; left:5%; bottom:5%}
+.bolsa-huerto {position:absolute; right:5%; bottom:5%}
+.parcela-huerto {top:66%; display:flex; align-items:center; justify-content:center; gap:.65em}
+.parcela-huerto img {display:block; width:clamp(2.4rem,6cqw,5.25rem); height:clamp(2.4rem,6cqw,5.25rem); object-fit:contain}
+.semillas-huerto {
+  display:grid; grid-template-columns:auto max-content; align-items:center; gap:.25em .35em;
+  padding:.3em .4em; background:#f6b9cf; border:1px solid #d684a4;
+}
+.semillas-huerto img {width:1.1em; height:1.1em}
+.semillas-huerto strong {font-size:.86em}
+.semillas-huerto button {grid-column:1/-1; justify-self:center}
+.cosechas {top:18%; display:flex; gap:3em}
+.cosechas button {font-size:1.4em; white-space:nowrap}
+.tarjeta {top:52%; width:min(28em,65%); text-align:center}
+.tarjeta h2,dialog h2 {margin:.1em 0 .5em; color:#731536}
+.tarjeta p {margin:.45em 0}
+[data-vista="libro"] .tarjeta {top:16%; width:min(88%,26em)}
+[data-vista="libro"] h3 {margin:.55em 0 .2em; color:#731536; font-size:1em}
+[data-vista="libro"] .tarjeta p {font-size:.85em}
+.objetos-bolsa {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,4.2em),1fr));
+  gap:.4em; justify-items:center;
+  margin:.45em 0 .65em; padding:0;
+  list-style:none;
+}
+.objetos-bolsa > li {width:100%; max-width:5.8em}
+.ficha-bolsa {
+  position:relative; display:grid; justify-items:center; align-content:center; gap:.25em;
+  width:100%; min-height:4.35em; padding:.45em .2em;
+  border:1px solid #d684a4; border-radius:0; background:#ffe4ed; box-shadow:none;
+  text-align:center; font:inherit;
+}
+.ficha-bolsa img {width:1.8em; height:1.8em; object-fit:contain}
+.ficha-bolsa span {font-size:.7em; line-height:1.1}
+.ficha-bolsa-usable:hover {background:#fff1f7; border-color:var(--borde)}
+.contador-bolsa {
+  position:absolute; top:.18em; right:.15em;
+  padding:.1em .25em; background:var(--borde); color:var(--luz);
+  font:700 .77em/1.15 "Pixelify Sans",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+[data-vista="album"] .tarjeta {
+  top:21%; left:68%; width:34%; max-height:62%;
+  overflow-wrap:anywhere; font-size:.9em;
+  background:none; border:0; box-shadow:none;
+}
+[data-vista="album"] .tarjeta p {margin:.35em 0}
+.titulo-album {top:5%; width:90%; text-align:center; color:#fff1cc}
+.entrada-recuerdo {
+  display:block; width:100%; min-height:34px; border:0; background:none; box-shadow:none;
+  border-radius:0; text-align:left; font-weight:500;
+}
+.entrada-recuerdo[data-abierto="false"] {color:#785961}
+.actividad-info {top:15%; width:min(29em,88%); text-align:center}
+.actividad-info h2 {margin:0 0 .35em; color:#731536}
+.actividad-info p {margin:.4em 0}
+.sector-restauracion,.centro-de-piedra {top:63%; display:flex; gap:.8em; align-items:center}
+.punto-restauracion {
+  position:relative; display:grid; place-items:center;
+  width:clamp(60px,7cqw,128px); aspect-ratio:1; background:#e3a9c0;
+}
+.punto-restauracion:disabled {opacity:1}
+.arbol-restauracion {width:65%; height:74%; background:#746339; clip-path:polygon(39% 0,61% 0,61% 11%,76% 11%,76% 23%,89% 23%,89% 38%,100% 38%,100% 63%,62% 63%,62% 100%,38% 100%,38% 63%,0 63%,0 38%,11% 38%,11% 23%,24% 23%,24% 11%,39% 11%)}
+[data-sano="true"] .arbol-restauracion {background:#53762e}
+.llama-restauracion {
+  position:absolute; width:30%; height:55%; background:#db702f;
+  clip-path:polygon(48% 0,66% 39%,84% 23%,100% 70%,75% 100%,24% 100%,0 71%,24% 33%,42% 46%);
+}
+.viento-restauracion,.viento-energia {
+  position:absolute; bottom:21%; left:14%; width:72%; height:20%;
+  border-top:3px solid #fff4c5; border-radius:50%; pointer-events:none;
+}
+.piedra-energia {display:grid; gap:.3em; min-width:8em; padding:1em; background:#c2aabb}
+[data-restaurado="true"] .piedra-energia {opacity:1; background:#d2e5bb}
+.fila {display:flex; flex-wrap:wrap; justify-content:center; gap:.7em; margin:.65em 0 .15em}
+dialog {width:min(31em,90%); color:var(--tinta); text-align:center; padding:1.25em; background:var(--rosa); border:3px solid var(--borde); box-shadow:inset 3px 3px var(--luz),5px 5px #ad5578}
+dialog::backdrop {background:#23152499}
+.menu-pausa {max-width:19em}
+.menu-pausa .fila {display:grid; justify-items:center}
+.siguiente {position:absolute; bottom:23%; right:34%}
+.objeto {border:1px solid transparent; background:transparent; box-shadow:none; font-size:clamp(25px,3.5cqw,68px); padding:.1em .23em}
+.objeto:hover,.objeto[aria-pressed="true"] {background:#f6b9cf; border-color:#c1708c}
+.objeto img,.premio-alquimia img {display:block; width:1.1em; height:1.1em; object-fit:contain}
+.mesa-alquimia {top:59%; display:grid; justify-items:center; gap:.65em}
+.ingredientes {display:flex; gap:.35em}
+.cantidad-ingrediente {display:block; text-align:center; font-size:.38em; font-weight:700}
+.recoleccion-objetos {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem}
+.recoleccion-objetos .objeto {display:grid; justify-items:center; gap:.35rem}
+.recoleccion-objetos small {font-size:.4em}
+[data-vista="recoleccion"] .tarjeta {top:20%; width:min(88%,26em)}
+[data-vista="recoleccion"] #nibu {visibility:hidden}
+[data-gloria="true"] #nibu {filter:drop-shadow(0 0 .6em #ffe791)}
+[data-gloria="true"] #interfaz::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:url("../assets/destello-01.png") 23% 22%/1rem auto no-repeat,
+    url("../assets/destello-01.png") 70% 21%/.75rem auto no-repeat,
+    url("../assets/destello-01.png") 63% 53%/.7rem auto no-repeat;
+}
+[data-vista="limpiar"] progress {width:min(10em,30cqw); accent-color:#ce5e87; vertical-align:middle}
+.caldero {display:block; width:4.2em; height:3.4em}
+.caldero img {width:100%; height:100%; object-fit:contain}
+.mandos-alquimia {top:46%; width:min(32em,75%); display:flex; justify-content:space-between}
+.receta {
+  display:flex; align-items:center; justify-content:center;
+  gap:clamp(.35rem,2vw,1rem); padding:.35em 0;
+}
+.receta img {width:clamp(2rem,10vw,3.25rem); height:clamp(2rem,10vw,3.25rem); object-fit:contain}
+.mandos-descanso {bottom:17%; width:min(31em,90%); display:flex; justify-content:space-between}
+.burbujas {position:absolute; inset:0; pointer-events:none}
+.burbujas span {
+  position:absolute; left:var(--x); top:var(--y);
+  width:var(--tamano); aspect-ratio:1; border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:rgb(255 255 235 / 62%);
+}
+.burbujas span:nth-child(1) {--x:32.6%; --y:41.1%; --tamano:3.55cqw}
+.burbujas span:nth-child(2) {--x:48.4%; --y:35.5%; --tamano:1.9cqw}
+.burbujas span:nth-child(3) {--x:67.3%; --y:38.3%; --tamano:2.75cqw}
+.burbujas span:nth-child(4) {--x:27.4%; --y:51.1%; --tamano:2.35cqw}
+.burbujas span:nth-child(5) {--x:72%; --y:50.9%; --tamano:3.95cqw}
+.burbujas span:nth-child(6) {--x:35.4%; --y:57.8%; --tamano:1.7cqw}
+.burbujas span:nth-child(7) {--x:62.6%; --y:56.9%; --tamano:2.1cqw}
+[data-vista="encuentro"] #nibu,[data-vista="visita-juego"] #nibu {left:31%}
+.mefy-original {position:absolute; top:28%; left:68%; width:12%; height:auto; transform:translateX(-50%)}
+[data-vista="encuentro"] .tarjeta {top:65%}
+[data-vista="visita-juego"] .tarjeta {top:65%}
+[data-vista="resultado-alquimia"] .tarjeta {top:auto; bottom:8%}
+.premio-alquimia {top:29%; font-size:clamp(34px,5cqw,90px)}
+.titulo-evento {top:17%; width:90%; text-align:center; color:#fff3c3; text-shadow:2px 2px #512344}
+.titulo-evento::before,.titulo-evento::after {content:""; display:inline-block; width:.7em; height:.7em; margin-inline:.35em; background:url("../assets/destello-01.png") center / contain no-repeat}
+.opciones-evento {bottom:19%; display:flex; gap:.5em; white-space:nowrap}
+[data-vista="evolucion"] #bosque,[data-vista="evolucion-lista"] #bosque {filter:brightness(.65)}
+[data-vista="estado"] #nibu {visibility:hidden}
+[data-vista="estado"] .tarjeta {top:11%; max-width:24em}
+.ficha-estado {display:flex; align-items:center; gap:1em; margin:.5em auto 1.2em; text-align:left}
+.ficha-estado canvas {width:3.8em; height:auto}
+.barra-estado {display:grid; grid-template-columns:1.4fr 2fr 3em; align-items:center; gap:.4em; text-align:left; margin:.55em 0}
+.barra-estado progress {width:100%; accent-color:#ce5e87}
+.mandos-estado {top:79%; display:flex; gap:.8em}
+@media (max-aspect-ratio: 3/4) {
+  #mundo {width:min(100vw,46.2085dvh); aspect-ratio:390/844}
+  #interfaz {font-size:clamp(12px,4cqw,18px)}
+  h1 {top:15%; font-size:15cqw}
+  h1.con-logo {top:16%}
+  h1.con-logo img {width:62%}
+  #nibu,#mundo[data-vista="portada"] #nibu {width:29%; top:35%}
+  #mundo[data-vista="cultivo"] #nibu {top:34%}
+  .portada {top:62%}
+  .acciones {width:92%; top:61%}
+  .dialogo {width:91%; bottom:9%}
+  .dialogo .retrato-original {width:4em;height:4em}
+  .volver {bottom:2%; left:4%}
+  .bolsa-huerto {bottom:2%; right:4%}
+  .visita {right:auto;left:3%;top:3%}
+  .pausa {right:3%;top:3%}
+  .hud {gap:.5em; padding-inline:.6em; font-size:clamp(12px,4.4cqw,18px)}
+  .cosechas {top:21%; gap:.55em}
+  .cosechas button {font-size:.94em}
+  .tarjeta {width:88%; top:55%}
+}
+@media (prefers-reduced-motion:reduce) {
+  #nibu {animation:none}
+}
+.acciones {display:grid; grid-template-columns:repeat(3,max-content)}
+@media (max-aspect-ratio:3/4) {
+  .burbujas span:nth-child(1) {--x:32.6%; --y:41.2%; --tamano:8.72cqw}
+  .burbujas span:nth-child(2) {--x:48.5%; --y:35.5%; --tamano:4.62cqw}
+  .burbujas span:nth-child(3) {--x:67.4%; --y:38.4%; --tamano:6.67cqw}
+  .burbujas span:nth-child(4) {--x:27.4%; --y:51.2%; --tamano:5.64cqw}
+  .burbujas span:nth-child(5) {--x:72.1%; --y:50.9%; --tamano:9.74cqw}
+  .burbujas span:nth-child(6) {--x:35.4%; --y:58%; --tamano:4.1cqw}
+  .burbujas span:nth-child(7) {--x:64.1%; --y:57%; --tamano:5.13cqw}
+  .cosechas button {padding:.35em}
+  .acciones {top:62%; grid-template-columns:repeat(3,max-content); gap:.45em}
+  .decorado {--alto-boton:clamp(34px,11.3cqw,45px); font-size:clamp(12px,4cqw,17px); padding-inline:.35em}
+  [data-vista="album"] .tarjeta {top:25%; left:50%; width:78%; max-height:50%}
+  .actividad-info {top:16%}
+  .dialogo {bottom:4%}
+  .siguiente {right:7%; bottom:19%}
+  .cosechas {top:18%}
+  .cosechas .objeto {font-size:30px}
+  .mesa-alquimia {top:63%}
+  .mandos-alquimia {top:51%; width:95%; justify-content:center; gap:.22em}
+  .mandos-alquimia .decorado {--alto-boton:36px; font-size:clamp(11px,3.6cqw,15px); padding-inline:.18em}
+  [data-vista="alquimia"] #nibu {top:45%}
+  [data-vista="resultado-alquimia"] #nibu {top:45%}
+  [data-vista="descanso"] #nibu,[data-vista="buenos-dias"] #nibu {top:49%; left:60%}
+  [data-vista="estado"] .tarjeta {top:11%}
+  .mefy-original {top:37%; width:24%}
+}
