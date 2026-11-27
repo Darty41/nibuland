@@ -203,6 +203,7 @@ dialog::backdrop {background:#23152499}
 .caldero {display:block; width:4.2em; height:3.4em}
 .caldero img {width:100%; height:100%; object-fit:contain}
 .mandos-alquimia {top:46%; width:min(32em,75%); display:flex; justify-content:space-between}
+[data-vista="alquimia"] #nibu {top:14%; width:12%}
 .receta {
   display:flex; align-items:center; justify-content:center;
   gap:clamp(.35rem,2vw,1rem); padding:.35em 0;
@@ -285,7 +286,7 @@ dialog::backdrop {background:#23152499}
   .mesa-alquimia {top:63%}
   .mandos-alquimia {top:51%; width:95%; justify-content:center; gap:.22em}
   .mandos-alquimia .decorado {--alto-boton:36px; font-size:clamp(11px,3.6cqw,15px); padding-inline:.18em}
-  [data-vista="alquimia"] #nibu {top:45%}
+  [data-vista="alquimia"] #nibu {top:28%; width:29%}
   [data-vista="resultado-alquimia"] #nibu {top:45%}
   [data-vista="descanso"] #nibu,[data-vista="buenos-dias"] #nibu {top:49%; left:60%}
   [data-vista="estado"] .tarjeta {top:11%}
