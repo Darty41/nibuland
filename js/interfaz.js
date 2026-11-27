@@ -46,18 +46,9 @@ class InterfazNibuland {
       regreso, mensaje, restauracion, pulsos, ingrediente, resultadoAlquimia, visitante, regalo, recolectados, despertar
     });
 
-    const etapa = vista === "portada" ? "adolescente" : vista === "historia" || partida.etapa === "Niño"
-      ? "infantil" : partida.etapa.toLowerCase();
-    const expresion = vista === "descanso" && partida.durmiendo ? "dormido"
-      : vista === "visita-fin" || (vista === "alimentar" && partida.hartazgo) ||
-          (vista === "bosque" && partida.nibu.emocion === "Enojada") ? "enojado"
-      : ["buenos-dias", "visita-juego", "evolucion-lista"].includes(vista) ||
-          (vista === "bosque" && partida.nibu.emocion === "Alegre") ? "alegre" : "normal";
-    this.#arte.dibujarNibu(this.#mundo.querySelector("#nibu"), etapa, expresion);
+    this.#actualizarSprite(partida);
     const titulo = this.#interfaz.querySelector("h1");
     if (titulo) this.#arte.mostrarLogo(titulo);
-    const retrato = this.#interfaz.querySelector("canvas");
-    if (retrato) this.#arte.dibujarNibu(retrato, etapa, expresion);
     if (enfocar) {
       const accion = this.#interfaz.querySelector("[data-accion-principal]:not(:disabled)")
         ?? this.#interfaz.querySelector("button:not(:disabled)");
@@ -96,6 +87,7 @@ class InterfazNibuland {
 
   actualizarIndicadores(partida) {
     this.#mundo.dataset.gloria = String(partida.gloria);
+    this.#actualizarSprite(partida);
     const panel = this.#interfaz.querySelector(".hud");
     if (panel) panel.outerHTML = this.#hud(partida.nibu);
     const limpieza = this.#interfaz.querySelector("[data-progreso-limpieza]");
@@ -105,6 +97,22 @@ class InterfazNibuland {
       const valor = this.#interfaz.querySelector(`[data-indicador="${campo}"]`);
       if (valor) valor.textContent = `${Math.round(partida.nibu[campo])}%`;
     }
+  }
+
+  #actualizarSprite(partida) {
+    const vista = this.#mundo.dataset.vista;
+    const etapa = vista === "portada" ? "adolescente" : vista === "historia" || partida.etapa === "Niño"
+      ? "infantil" : partida.etapa.toLowerCase();
+    const animo = { Alegre: "alegre", Enojada: "enojado" }[partida.nibu.emocion] ?? "normal";
+    let expresion = animo;
+    if (vista === "portada" || vista === "historia") expresion = "normal";
+    else if (vista === "descanso" && partida.durmiendo) expresion = "dormido";
+    else if (vista === "visita-fin" || (vista === "alimentar" && partida.hartazgo)) expresion = "enojado";
+    else if (["buenos-dias", "visita-juego", "evolucion-lista"].includes(vista)) expresion = "alegre";
+
+    this.#arte.dibujarNibu(this.#mundo.querySelector("#nibu"), etapa, expresion);
+    const retrato = this.#interfaz.querySelector("canvas");
+    if (retrato) this.#arte.dibujarNibu(retrato, etapa, expresion);
   }
 
   actualizarRestauracion(partida, { segundos }, { enfocar = false } = {}) {
