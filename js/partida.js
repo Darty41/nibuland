@@ -296,20 +296,13 @@ class Partida {
   }
 
   puedeRecolectar(id) {
-    return id !== "semilla" && this.ingredienteDesbloqueado(id) && (id !== "polvo" || this.esNoche);
+    return this.ingredienteDesbloqueado(id) && (id !== "polvo" || this.esNoche);
   }
 
   recolectar(id, comenzar) {
     if (!this.puedeRecolectar(id)) return false;
     if (comenzar) this.#ensuciar(20);
     this.#ingredientes[id]++;
-    this.#eventos.ultimaActividad = Date.now();
-    return true;
-  }
-
-  recogerSemillaHuerto() {
-    if (!this.ingredienteDesbloqueado("semilla") || this.durmiendo) return false;
-    this.#ingredientes.semilla++;
     this.#eventos.ultimaActividad = Date.now();
     return true;
   }

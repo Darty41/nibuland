@@ -187,20 +187,14 @@ class InterfazNibuland {
       etapa === "planta" ? this.boton("Cosechar planta", "recoger-siembra")
         : this.#imagen("ingrediente-" + etapa, etapa === "hoja" ? "Brote creciendo" : "Semilla plantada");
     const semillas = partida.ingredientes("semilla");
-    const desbloqueado = partida.ingredienteDesbloqueado("semilla");
     const listoParaSembrar = etapa === "vacio" && semillas > 0;
-    const accionSemillas = listoParaSembrar ? "sembrar" : "recoger-semilla-huerto";
-    const etiquetaSemillas = listoParaSembrar ? "Sembrar" : desbloqueado ? "Recoger" : "Nivel 4";
-    const puedeActuar = !partida.durmiendo && (listoParaSembrar || desbloqueado);
     return `<div class="centro parcela-huerto">${parcela}
       <div class="semillas-huerto">${this.#imagen("ingrediente-semilla")}
         <strong aria-live="polite">Semillas ×${semillas}</strong>
-        <button type="button" class="decorado" data-accion="${accionSemillas}" ${puedeActuar ? "" : "disabled"}>
-          <span class="etiqueta-boton">${etiquetaSemillas}</span>
-        </button>
+        ${listoParaSembrar && !partida.durmiendo ? this.boton("Sembrar", "sembrar") : ""}
       </div></div>
       ${this.#dialogo(etapa === "vacio" ?
-        "Usa una semilla para sembrar una planta." :
+        (semillas ? "Usa una semilla para sembrar una planta." : "Consigue semillas en Alquimia, en la pantalla Recolectar, desde el nivel 4.") :
         etapa === "planta" ? "¡Tu planta está lista para cosechar!" : "Tu planta está creciendo. Puedes volver más tarde.")}
       ${this.#volver("bosque")}<div class="bolsa-huerto">${this.boton("Bolsa", "libro")}</div>`;
   }
@@ -235,7 +229,7 @@ class InterfazNibuland {
   }
 
   #recoleccion(partida, recolectados) {
-    const lugares = { agua: "Estanque", hoja: "Arbustos", polvo: "Noche · Niv. 3" };
+    const lugares = { agua: "Estanque", hoja: "Arbustos", polvo: "Noche · Niv. 3", semilla: "Semilla · Niv. 4" };
     const opciones = Object.entries(lugares).map(([id, lugar]) => `
       <button type="button" class="objeto" data-accion="recolectar-${id}"
         aria-label="Recoger ${INGREDIENTES[id][1]}: ${lugar}" ${recolectados >= 2 || !partida.puedeRecolectar(id) ? "disabled" : ""}>

@@ -59,10 +59,7 @@ class JuegoNibuland {
     sembrar: () => {
       if (this.#vista !== "cultivo") return;
       if (this.#partida.durmiendo) this.#aviso("Nibu está dormido", "Podrá sembrar al despertar.");
-      else if (!this.#partida.sembrar()) this.#aviso("Necesitas una semilla", "Recógela aquí en Cultivo a partir del nivel 4.");
-    },
-    "recoger-semilla-huerto": () => {
-      if (this.#vista === "cultivo") this.#partida.recogerSemillaHuerto();
+      else if (!this.#partida.sembrar()) this.#aviso("Necesitas una semilla", "Ve a Alquimia y elige Recolectar a partir del nivel 4.");
     },
     "recoger-siembra": () => {
       if (this.#vista === "cultivo" && this.#partida.recogerSiembra()) {
