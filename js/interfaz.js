@@ -182,9 +182,6 @@ class InterfazNibuland {
   }
 
   #cultivo(partida) {
-    const opciones = Object.entries(CULTIVOS).map(([id, cultivo]) =>
-      `<button class="objeto" type="button" aria-label="Cosechar ${cultivo.nombre}" data-accion="cosechar-${id}">${this.#imagenCultivo(id)}</button>`
-    );
     const etapa = partida.cultivo;
     const parcela = etapa === "vacio" ? "" :
       etapa === "planta" ? this.boton("Cosechar planta", "recoger-siembra")
@@ -195,7 +192,7 @@ class InterfazNibuland {
     const accionSemillas = listoParaSembrar ? "sembrar" : "recoger-semilla-huerto";
     const etiquetaSemillas = listoParaSembrar ? "Sembrar" : desbloqueado ? "Recoger" : "Nivel 4";
     const puedeActuar = !partida.durmiendo && (listoParaSembrar || desbloqueado);
-    return `<div class="centro cosechas">${opciones.join("")}</div><div class="centro parcela-huerto">${parcela}
+    return `<div class="centro parcela-huerto">${parcela}
       <div class="semillas-huerto">${this.#imagen("ingrediente-semilla")}
         <strong aria-live="polite">Semillas ×${semillas}</strong>
         <button type="button" class="decorado" data-accion="${accionSemillas}" ${puedeActuar ? "" : "disabled"}>
@@ -203,9 +200,9 @@ class InterfazNibuland {
         </button>
       </div></div>
       ${this.#dialogo(etapa === "vacio" ?
-        "Toca un cultivo para cosecharlo o usa una semilla para sembrar una planta." :
+        "Puedes cosechar alimento o usar una semilla para sembrar una planta." :
         etapa === "planta" ? "¡Tu planta está lista para cosechar!" : "Tu planta está creciendo. Puedes volver más tarde.")}
-      ${this.#volver("bosque")}<div class="bolsa-huerto">${this.boton("Bolsa", "libro")}</div>`;
+      ${this.#volver("bosque")}<div class="bolsa-huerto">${this.boton("Cosechar", "abrir-cosechas")}${this.boton("Bolsa", "libro")}</div>`;
   }
 
   #limpieza(partida) {

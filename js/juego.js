@@ -56,6 +56,12 @@ class JuegoNibuland {
       this.#partida.evolucionar();
       this.#vista = "evolucion-lista";
     },
+    "abrir-cosechas": () => {
+      if (this.#vista !== "cultivo") return;
+      const opciones = Object.entries(CULTIVOS).map(([id, { nombre }]) =>
+        this.#interfaz.boton(nombre[0].toUpperCase() + nombre.slice(1), `cosechar-${id}`));
+      this.#interfaz.mostrarModal("Cosechar", "", opciones.join("") + this.#interfaz.boton("Cerrar", "cerrar"));
+    },
     sembrar: () => {
       if (this.#vista !== "cultivo") return;
       if (this.#partida.durmiendo) this.#aviso("Nibu está dormido", "Podrá sembrar al despertar.");

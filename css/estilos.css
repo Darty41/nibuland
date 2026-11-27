@@ -101,7 +101,7 @@ button:disabled {opacity:.55; cursor:default}
 .dialogo .retrato-original {width:5.7em; height:5.7em; object-fit:contain}
 .dialogo p {margin:0; flex:1; min-height:5em; font-size:.92em}
 .volver {position:absolute; left:5%; bottom:5%}
-.bolsa-huerto {position:absolute; right:5%; bottom:5%}
+.bolsa-huerto {position:absolute; right:5%; bottom:5%; display:flex; gap:.35em}
 .parcela-huerto {top:66%; display:flex; align-items:center; justify-content:center; gap:.65em}
 .parcela-huerto img {display:block; width:clamp(2.4rem,6cqw,5.25rem); height:clamp(2.4rem,6cqw,5.25rem); object-fit:contain}
 .semillas-huerto {
@@ -111,8 +111,6 @@ button:disabled {opacity:.55; cursor:default}
 .semillas-huerto img {width:1.1em; height:1.1em}
 .semillas-huerto strong {font-size:.86em}
 .semillas-huerto button {grid-column:1/-1; justify-self:center}
-.cosechas {top:18%; display:flex; gap:3em}
-.cosechas button {font-size:1.4em; white-space:nowrap}
 .tarjeta {top:52%; width:min(28em,65%); text-align:center}
 .tarjeta h2,dialog h2 {margin:.1em 0 .5em; color:#731536}
 .tarjeta p {margin:.45em 0}
@@ -247,8 +245,6 @@ dialog::backdrop {background:#23152499}
   .visita {right:auto;left:3%;top:3%}
   .pausa {right:3%;top:3%}
   .hud {gap:.5em; padding-inline:.6em; font-size:clamp(12px,4.4cqw,18px)}
-  .cosechas {top:21%; gap:.55em}
-  .cosechas button {font-size:.94em}
   .tarjeta {width:88%; top:55%}
 }
 @media (prefers-reduced-motion:reduce) {
@@ -263,15 +259,12 @@ dialog::backdrop {background:#23152499}
   .burbujas span:nth-child(5) {--x:72.1%; --y:50.9%; --tamano:9.74cqw}
   .burbujas span:nth-child(6) {--x:35.4%; --y:58%; --tamano:4.1cqw}
   .burbujas span:nth-child(7) {--x:64.1%; --y:57%; --tamano:5.13cqw}
-  .cosechas button {padding:.35em}
   .acciones {top:62%; grid-template-columns:repeat(3,max-content); gap:.45em}
   .decorado {--alto-boton:clamp(34px,11.3cqw,45px); font-size:clamp(12px,4cqw,17px); padding-inline:.35em}
   [data-vista="album"] .tarjeta {top:25%; left:50%; width:78%; max-height:50%}
   .actividad-info {top:16%}
   .dialogo {bottom:4%}
   .siguiente {right:7%; bottom:19%}
-  .cosechas {top:18%}
-  .cosechas .objeto {font-size:30px}
   .mesa-alquimia {top:63%}
   .mandos-alquimia {top:51%; width:95%; justify-content:center; gap:.22em}
   .mandos-alquimia .decorado {--alto-boton:36px; font-size:clamp(11px,3.6cqw,15px); padding-inline:.18em}
