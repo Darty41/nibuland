@@ -188,16 +188,20 @@ class InterfazNibuland {
       `<button class="objeto" type="button" aria-label="Cosechar ${cultivo.nombre}" data-accion="cosechar-${id}">${this.#imagenCultivo(id)}</button>`
     );
     const etapa = partida.cultivo;
-    const parcela = etapa === "vacio" ? this.boton("Sembrar", "sembrar") :
+    const parcela = etapa === "vacio" ? "" :
       etapa === "planta" ? this.boton("Cosechar planta", "recoger-siembra")
         : this.#imagen("ingrediente-" + etapa, etapa === "hoja" ? "Brote creciendo" : "Semilla plantada");
     const semillas = partida.ingredientes("semilla");
-    const puedeRecoger = partida.ingredienteDesbloqueado("semilla") && !partida.durmiendo;
+    const desbloqueado = partida.ingredienteDesbloqueado("semilla");
+    const listoParaSembrar = etapa === "vacio" && semillas > 0;
+    const accionSemillas = listoParaSembrar ? "sembrar" : "recoger-semilla-huerto";
+    const etiquetaSemillas = listoParaSembrar ? "Sembrar" : desbloqueado ? "Recoger" : "Nivel 4";
+    const puedeActuar = !partida.durmiendo && (listoParaSembrar || desbloqueado);
     return `<div class="centro cosechas">${opciones.join("")}</div><div class="centro parcela-huerto">${parcela}
       <div class="semillas-huerto">${this.#imagen("ingrediente-semilla")}
         <strong aria-live="polite">Semillas ×${semillas}</strong>
-        <button type="button" class="decorado" data-accion="recoger-semilla-huerto" ${puedeRecoger ? "" : "disabled"}>
-          <span class="etiqueta-boton">${partida.ingredienteDesbloqueado("semilla") ? "Recoger" : "Nivel 4"}</span>
+        <button type="button" class="decorado" data-accion="${accionSemillas}" ${puedeActuar ? "" : "disabled"}>
+          <span class="etiqueta-boton">${etiquetaSemillas}</span>
         </button>
       </div></div>
       ${this.#dialogo(etapa === "vacio" ?
