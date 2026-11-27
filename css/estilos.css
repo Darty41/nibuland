@@ -157,19 +157,8 @@ button:disabled {opacity:.55; cursor:default}
 .actividad-info {top:15%; width:min(29em,88%); text-align:center}
 .actividad-info h2 {margin:0 0 .35em; color:#731536}
 .actividad-info p {margin:.4em 0}
-.sector-restauracion,.centro-de-piedra {top:63%; display:flex; gap:.8em; align-items:center}
-.punto-restauracion {
-  position:relative; display:grid; place-items:center;
-  width:clamp(60px,7cqw,128px); aspect-ratio:1; background:#e3a9c0;
-}
-.punto-restauracion:disabled {opacity:1}
-.arbol-restauracion {width:65%; height:74%; background:#746339; clip-path:polygon(39% 0,61% 0,61% 11%,76% 11%,76% 23%,89% 23%,89% 38%,100% 38%,100% 63%,62% 63%,62% 100%,38% 100%,38% 63%,0 63%,0 38%,11% 38%,11% 23%,24% 23%,24% 11%,39% 11%)}
-[data-sano="true"] .arbol-restauracion {background:#53762e}
-.llama-restauracion {
-  position:absolute; width:30%; height:55%; background:#db702f;
-  clip-path:polygon(48% 0,66% 39%,84% 23%,100% 70%,75% 100%,24% 100%,0 71%,24% 33%,42% 46%);
-}
-.viento-restauracion,.viento-energia {
+.centro-de-piedra {top:63%; display:flex; gap:.8em; align-items:center}
+.viento-energia {
   position:absolute; bottom:21%; left:14%; width:72%; height:20%;
   border-top:3px solid #fff4c5; border-radius:50%; pointer-events:none;
 }

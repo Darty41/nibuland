@@ -10,10 +10,6 @@ class JuegoNibuland {
   #mensaje = "";
   #pausaDesde = null;
   #disparadorModal = "";
-  #faseRestauracion = "lista";
-  #finRestauracion = null;
-  #temporizadorRestauracion = null;
-  #arbolesSanados = new Set();
   #pulsosPiedra = 0;
   #ingrediente = null;
   #resultadoAlquimia = null;
@@ -25,7 +21,7 @@ class JuegoNibuland {
   #cultivoMostrado = "vacio";
   #pantallas = new Set([
     "portada", "historia", "bosque", "cultivo", "limpiar", "descanso",
-    "alquimia", "estado", "libro", "album", "restauracion", "energia", "hidratacion",
+    "alquimia", "estado", "libro", "album", "energia", "hidratacion",
     "encuentro", "evolucion", "alimentar", "buenos-dias", "visita-juego", "visita-fin", "evolucion-lista",
     "resultado-alquimia", "recoleccion"
   ]);
@@ -85,10 +81,6 @@ class JuegoNibuland {
       this.#partida.hidratar();
       this.#aviso("¡Gracias por el agua!", `Hidratación actual · ${this.#partida.nibu.hidratacion}%`);
     },
-    "iniciar-restauracion": () => this.#iniciarRestauracion(),
-    "sanar-1": () => this.#sanarArbol("1"),
-    "sanar-2": () => this.#sanarArbol("2"),
-    "sanar-3": () => this.#sanarArbol("3"),
     "absorber-energia": () => {
       if (this.#partida.absorberEnergia()) this.#pulsosPiedra = 0;
     },
@@ -142,10 +134,7 @@ class JuegoNibuland {
     if (this.#pausaDesde === null && this.#partida.avanzarTiempo()) this.#partida.guardar();
 
     if (this.#pantallas.has(accion)) {
-      if (this.#vista === "restauracion" && accion !== this.#vista) {
-        this.#terminarRestauracion("lista");
-      }
-      const activa = ["alquimia", "recoleccion", "restauracion"].includes(accion);
+      const activa = ["alquimia", "recoleccion"].includes(accion);
       if (activa && !this.#puedeHacerActividad()) {
         this.#aviso("Nibu tiene sueño", "Visita el dormitorio para recuperar energía.");
       } else {
@@ -188,8 +177,7 @@ class JuegoNibuland {
     }
 
     const cambioDeVista = vistaAnterior !== this.#vista;
-    const cambioDeControl = accion === "iniciar-restauracion" || accion.startsWith("sanar-") ||
-      accion === "absorber-energia" || (accion === "pulsar-piedra" && this.#pulsosPiedra === 5);
+    const cambioDeControl = accion === "absorber-energia" || (accion === "pulsar-piedra" && this.#pulsosPiedra === 5);
     this.#mostrarVista(cambioDeVista || cambioDeControl);
     if (!cambioDeVista) {
       const destino = modalAbierto ? this.#disparadorModal : accion;
@@ -204,7 +192,6 @@ class JuegoNibuland {
       regreso: this.#regreso,
       mensaje: this.#mensaje,
       enfocar,
-      restauracion: this.#estadoRestauracion(),
       pulsos: this.#pulsosPiedra,
       ingrediente: this.#ingrediente,
       resultadoAlquimia: this.#resultadoAlquimia,
@@ -213,45 +200,6 @@ class JuegoNibuland {
       recolectados: this.#recolectados,
       despertar: this.#despertar
     });
-  }
-
-  #estadoRestauracion() {
-    const segundos = this.#finRestauracion === null
-      ? 5
-      : Math.max(0, Math.ceil((this.#finRestauracion - Date.now()) / 1000));
-    return { fase: this.#faseRestauracion, segundos, sanados: this.#arbolesSanados };
-  }
-
-  #iniciarRestauracion() {
-    if (this.#vista !== "restauracion" || this.#faseRestauracion === "activa" || !this.#partida.puedeRestaurar) return;
-    this.#arbolesSanados.clear();
-    this.#faseRestauracion = "activa";
-    this.#finRestauracion = Date.now() + 5000;
-    this.#temporizadorRestauracion = setTimeout(() => {
-      this.#terminarRestauracion("perdida");
-      this.#mostrarVista(true);
-    }, 5000);
-  }
-
-  #sanarArbol(id) {
-    if (this.#faseRestauracion !== "activa") return;
-    if (Date.now() >= this.#finRestauracion) {
-      this.#terminarRestauracion("perdida");
-      return;
-    }
-    this.#arbolesSanados.add(id);
-    if (this.#arbolesSanados.size === 3) {
-      this.#partida.completarRestauracion();
-      this.#terminarRestauracion("ganada");
-    }
-  }
-
-  #terminarRestauracion(fase) {
-    if (this.#temporizadorRestauracion !== null) clearTimeout(this.#temporizadorRestauracion);
-    this.#temporizadorRestauracion = null;
-    this.#finRestauracion = null;
-    this.#arbolesSanados.clear();
-    this.#faseRestauracion = fase;
   }
 
   #abrirPausa() {
@@ -350,10 +298,6 @@ class JuegoNibuland {
   }
 
   #actualizarTiempo() {
-    if (this.#faseRestauracion === "activa") {
-      this.#interfaz.actualizarRestauracion(this.#partida, this.#estadoRestauracion());
-    }
-    const podiaRestaurar = this.#partida.puedeRestaurar;
     const visita = this.#partida.visita;
     const banandose = this.#partida.banandose;
     if (this.#pausaDesde === null && this.#vista === "cultivo" && !this.#interfaz.modalAbierto &&
@@ -380,11 +324,6 @@ class JuegoNibuland {
       const accion = document.activeElement?.dataset.accion;
       this.#mostrarVista();
       if (accion) this.#mundo.querySelector(`#interfaz [data-accion="${accion}"]`)?.focus({ preventScroll: true });
-      return;
-    }
-    if (this.#vista === "restauracion" && this.#faseRestauracion !== "activa" &&
-        podiaRestaurar !== this.#partida.puedeRestaurar) {
-      this.#mostrarVista();
       return;
     }
     this.#interfaz.actualizarIndicadores(this.#partida);

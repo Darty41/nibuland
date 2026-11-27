@@ -77,7 +77,6 @@ class Partida {
   #ingredientes;
   #recuerdos;
   #tiempo;
-  #restauraciones;
   #energiaPendiente;
   #experiencia;
   #etapa;
@@ -94,9 +93,6 @@ class Partida {
       ? [...new Set(datos.recuerdos.filter(texto => typeof texto === "string"))]
       : [];
     this.#tiempo = Number.isFinite(datos.tiempo) ? Math.min(datos.tiempo, ahora) : ahora;
-    this.#restauraciones = Number.isSafeInteger(datos.restauraciones) && datos.restauraciones >= 0
-      ? datos.restauraciones
-      : 0;
     this.#energiaPendiente = datos.energiaPendiente === true;
     this.#experiencia = Number.isInteger(datos.experiencia) ? Math.max(0, datos.experiencia) : 0;
     this.#etapa = Number.isInteger(datos.etapa) ? Math.min(2, Math.max(0, datos.etapa)) : 0;
@@ -149,9 +145,6 @@ class Partida {
   get visita() { return this.#eventos.visita; }
   get visitaRecibida() { return this.visita === null; }
   get recuerdos() { return [...this.#recuerdos]; }
-  get restauraciones() { return this.#restauraciones; }
-  get adulto() { return this.#restauraciones >= 10; }
-  get puedeRestaurar() { return this.#iniciada && this.#nibu.alimento === 100; }
   get energiaPendiente() { return this.#energiaPendiente; }
   get energiaBosque() { return this.#energiaPendiente ? 75 : 100; }
   get experiencia() { return Math.min(100, this.#experiencia); }
@@ -261,15 +254,6 @@ class Partida {
     if (!this.#energiaPendiente) return false;
     this.#energiaPendiente = false;
     this.#recordar("La primera vez que devolvió energía al bosque");
-    return true;
-  }
-
-  completarRestauracion() {
-    if (!this.#iniciada) return false;
-    this.#restauraciones++;
-    this.#recordar("La primera restauración del bosque");
-    if (this.adulto) this.#recordar("Alcanzó la adultez");
-    this.#activarGloria(this.#tiempo);
     return true;
   }
 
@@ -415,7 +399,6 @@ class Partida {
       eventos: this.#eventos,
       recuerdos: this.#recuerdos,
       tiempo: this.#tiempo,
-      restauraciones: this.#restauraciones,
       energiaPendiente: this.#energiaPendiente,
       experiencia: this.#experiencia,
       etapa: this.#etapa
@@ -575,7 +558,7 @@ class Partida {
 
   #activarGloria(ahora) {
     const eventos = this.#eventos;
-    if (this.#restauraciones === 0 || eventos.nocheSerena <= eventos.ultimaGloria ||
+    if (eventos.nocheSerena <= eventos.ultimaGloria ||
         ahora - eventos.nocheSerena >= DIA) return;
     eventos.ultimaGloria = eventos.nocheSerena;
     eventos.gloriaHasta = ahora + DIA;

@@ -32,7 +32,6 @@ class InterfazNibuland {
 
   mostrar(vista, partida, {
     regreso = "portada", mensaje = "", enfocar = false,
-    restauracion = { fase: "lista", segundos: 5, sanados: new Set() },
     pulsos = 0, ingrediente = null, resultadoAlquimia = null,
     visitante = "mefy", regalo = null, recolectados = 0, despertar = ""
   } = {}) {
@@ -43,7 +42,7 @@ class InterfazNibuland {
     const conIndicadores = !["portada", "historia", "album", "estado", "evolucion", "evolucion-lista"].includes(vista);
     const indicadores = conIndicadores ? this.#hud(partida.nibu) : "";
     this.#interfaz.innerHTML = indicadores + this.#contenido(vista, partida, {
-      regreso, mensaje, restauracion, pulsos, ingrediente, resultadoAlquimia, visitante, regalo, recolectados, despertar
+      regreso, mensaje, pulsos, ingrediente, resultadoAlquimia, visitante, regalo, recolectados, despertar
     });
 
     this.#actualizarSprite(partida);
@@ -115,19 +114,11 @@ class InterfazNibuland {
     if (retrato) this.#arte.dibujarNibu(retrato, etapa, expresion);
   }
 
-  actualizarRestauracion(partida, { segundos }, { enfocar = false } = {}) {
-    const reloj = this.#interfaz.querySelector("[data-segundos-restauracion]");
-    if (reloj && reloj.textContent !== String(segundos)) reloj.textContent = String(segundos);
-    if (enfocar) {
-      this.#interfaz.querySelector(".punto-restauracion:not(:disabled)")?.focus({ preventScroll: true });
-    }
-  }
-
   boton(texto, accion) {
     return `<button type="button" class="decorado" data-accion="${accion}"><span class="etiqueta-boton">${texto}</span></button>`;
   }
 
-  #contenido(vista, partida, { regreso, mensaje, restauracion, pulsos, ingrediente, resultadoAlquimia, visitante, regalo, recolectados, despertar }) {
+  #contenido(vista, partida, { regreso, mensaje, pulsos, ingrediente, resultadoAlquimia, visitante, regalo, recolectados, despertar }) {
     switch (vista) {
       case "portada": return this.#portada();
       case "historia": return this.#historia();
@@ -154,7 +145,6 @@ class InterfazNibuland {
       case "alimentar": return this.#escenaDialogo(mensaje);
       case "libro": return this.#libro(partida);
       case "album": return this.#album(partida.recuerdos, regreso);
-      case "restauracion": return this.#restauracion(partida, restauracion);
       case "energia": return this.#energia(partida, pulsos);
       case "hidratacion": return this.#hidratacion(partida.nibu);
       default: throw new RangeError(`Vista desconocida: ${vista}`);
@@ -298,47 +288,9 @@ class InterfazNibuland {
       ${partida.durmiendo ? "Dormido" : partida.somnoliento ? "Somnoliento" : partida.nibu.emocion}</div></div>
       ${valores.join("")}<p>Salud ${partida.salud}%${partida.etapa !== "Adulto" ? ` · Evolución ${partida.progresoEvolucion}%` : ""}
       ${partida.gloria ? " · Estado de Gloria" : ""}</p>
-      ${this.#fila(this.boton("Jugar", "jugar-nibu") + this.boton("Restaurar", "restauracion"))}`) +
+      ${this.#fila(this.boton("Jugar", "jugar-nibu"))}`) +
       `<div class="centro mandos-estado">${partida.puedeEvolucionar ? this.boton("Evolucionar", "evolucionar") : ""}
         ${this.boton("Volver", "bosque")}</div>`;
-  }
-
-  #restauracion(partida, { fase, segundos, sanados }) {
-    const activa = fase === "activa";
-    const bloqueada = !partida.puedeRestaurar;
-    const objetivo = partida.adulto
-      ? "Etapa adulta"
-      : `${partida.restauraciones} de 10 para llegar a la adultez`;
-    let aviso = "Tienes 5 segundos para sanar los tres árboles.";
-    if (fase === "ganada") aviso = "¡El sector del bosque se recuperó!";
-    if (fase === "perdida") aviso = "Se acabó el tiempo. Intenta otra vez.";
-    if (fase === "lista" && bloqueada) aviso = "Llena la barra de alimento para empezar.";
-
-    const ayuda = activa
-      ? `<p role="timer" aria-live="off"><b data-segundos-restauracion>${segundos}</b> s · ${sanados.size} de 3 árboles recuperados</p>`
-      : `<p role="status">${aviso}</p>
-        <button type="button" data-accion-principal data-accion="iniciar-restauracion" ${bloqueada ? "disabled" : ""}>
-          ${fase === "lista" ? "Iniciar restauración" : "Volver a intentar"}
-        </button>`;
-    const arboles = ["1", "2", "3"].map(id => {
-      const sano = fase === "ganada" || (activa && sanados.has(id));
-      const fuego = id === "2" && !sano;
-      const descripcion = sano ? "recuperado" : fuego ? "en llamas" : "marchito";
-      return `<button type="button" class="punto-restauracion" data-accion-principal data-accion="sanar-${id}"
-        data-sano="${sano}" aria-label="Árbol ${id} ${descripcion}" ${activa && !sano ? "" : "disabled"}>
-        <span class="arbol-restauracion" aria-hidden="true"></span>
-        ${fuego ? '<span class="llama-restauracion" aria-hidden="true"></span>' : ""}
-        ${sano ? '<span class="viento-restauracion" aria-hidden="true"></span>' : ""}
-      </button>`;
-    });
-    return `<section class="centro panel actividad-info" aria-label="Restauración">
-      <h2>Restauración</h2>
-      <p class="progreso-restauracion">${partida.restauraciones} restauraciones · ${objetivo}</p>
-      ${ayuda}
-      </section>
-      <div class="centro sector-restauracion" data-fase="${fase}" role="group" aria-label="Sector del bosque">
-        ${arboles.join("")}
-      </div>${this.#volver("bosque")}`;
   }
 
   #energia(partida, pulsos) {
