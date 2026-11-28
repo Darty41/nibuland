@@ -198,7 +198,7 @@ dialog::backdrop {background:#23152499}
 }
 .receta img {width:clamp(2rem,10vw,3.25rem); height:clamp(2rem,10vw,3.25rem); object-fit:contain}
 .mandos-descanso {bottom:17%; width:min(31em,90%); display:flex; justify-content:space-between}
-[data-vista="descanso"] #nibu {left:49.2%; top:35%; width:9%; transform:translate(-50%,-50%); animation:none}
+[data-vista="descanso"] #nibu {left:50.2%; top:35%; width:13%; transform:translate(-50%,-50%); animation:none}
 .burbujas {position:absolute; inset:0; pointer-events:none}
 .burbujas span {
   position:absolute; left:var(--x); top:var(--y);
@@ -272,7 +272,7 @@ dialog::backdrop {background:#23152499}
   .mandos-alquimia .decorado {--alto-boton:36px; font-size:clamp(11px,3.6cqw,15px); padding-inline:.18em}
   [data-vista="alquimia"] #nibu {bottom:27%; left:22%; width:24%}
   [data-vista="resultado-alquimia"] #nibu {top:45%}
-  [data-vista="descanso"] #nibu {left:65.5%; top:56.5%; width:23%}
+  [data-vista="descanso"] #nibu {left:66.5%; top:56.5%; width:30%}
   [data-vista="buenos-dias"] #nibu {top:49%; left:60%}
   [data-vista="estado"] .tarjeta {top:11%}
   .mefy-original {top:37%; width:24%}
