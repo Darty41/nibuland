@@ -1,7 +1,7 @@
 "use strict";
 
 class Nibu {
-  #estadisticas = { felicidad: 6, energia: 100, alimento: 100, limpieza: 100, hidratacion: 100 };
+  #estadisticas = { felicidad: 100, energia: 100, alimento: 100, limpieza: 100, hidratacion: 100 };
 
   constructor(datos) {
     for (const campo of Object.keys(this.#estadisticas)) {
