@@ -113,6 +113,7 @@ button:disabled {opacity:.55; cursor:default}
 .progreso-cultivo progress {width:clamp(90px,14cqw,220px); accent-color:var(--borde)}
 .progreso-cultivo span {min-width:3.1ch; text-align:right; font-variant-numeric:tabular-nums}
 .parcela-huerto img {display:block; width:clamp(2.4rem,6cqw,5.25rem); height:clamp(2.4rem,6cqw,5.25rem); object-fit:contain}
+.parcela-huerto > img[src^="assets/ingrediente-semilla.png"] {width:1.35em; height:1.35em}
 .semillas-huerto {
   display:grid; grid-template-columns:auto max-content; align-items:center; gap:.25em .35em;
   padding:.3em .4em; background:#f6b9cf; border:1px solid #d684a4;
