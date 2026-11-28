@@ -1,5 +1,6 @@
 "use strict";
 
+// Conecta los controles de cada pantalla con las acciones de la partida.
 class JuegoNibuland {
   #mundo;
   #partida;
@@ -251,6 +252,7 @@ class JuegoNibuland {
     const primero = this.#ingrediente;
     this.#ingrediente = null;
     this.#mensaje = "El hechizo se está preparando…";
+    // Los ingredientes se gastan al finalizar. Salir antes cancela la mezcla sin consumirlos.
     this.#mezclaPendiente = setTimeout(() => {
       this.#mezclaPendiente = null;
       this.#mensaje = "";
@@ -303,6 +305,7 @@ class JuegoNibuland {
   }
 
   #actualizarTiempo() {
+    // El reloj de la partida avanza en cualquier pantalla, incluso con el menú abierto.
     const visita = this.#partida.visita;
     const banandose = this.#partida.banandose;
     if (this.#vista === "cultivo" && !this.#interfaz.modalAbierto) {

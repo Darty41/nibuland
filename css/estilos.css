@@ -15,6 +15,7 @@
 }
 * {box-sizing:border-box}
 body {margin:0; height:100dvh; display:grid; place-items:center; overflow:hidden; background:#211b29; color:var(--tinta)}
+/* El lienzo conserva la proporción del diseño sin añadir desplazamiento a la página. */
 #mundo {
   width:min(100vw,177.7778dvh); aspect-ratio:16/9; position:relative; overflow:hidden;
   container-type:size; isolation:isolate; background:#868c45;
@@ -151,6 +152,7 @@ button:disabled {opacity:.55; cursor:default}
 }
 #mundo[data-vista="album"] {background:#251b2b}
 [data-vista="album"] #bosque {visibility:hidden}
+/* El libro abierto contiene las etapas y los recuerdos en páginas independientes. */
 .libro-album {
   top:53%; transform:translate(-50%,-50%); width:min(90%,108cqh);
   aspect-ratio:1600/1232; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));

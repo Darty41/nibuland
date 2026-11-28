@@ -1,5 +1,6 @@
 "use strict";
 
+// Mantiene las necesidades de Nibu y limita sus valores al rango de 0 a 100.
 class Nibu {
   #estadisticas = { felicidad: 100, energia: 100, alimento: 100, limpieza: 100, hidratacion: 100 };
 

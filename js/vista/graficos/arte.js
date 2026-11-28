@@ -1,5 +1,6 @@
 "use strict";
 
+// Carga y dibuja fondos y sprites de acuerdo con la pantalla y el formato del dispositivo.
 class ArteNibuland {
   static #escenas = new Map([
     ["cultivo", "huerto"],

@@ -8,6 +8,7 @@ const RECUERDOS_FIGMA = [
   ["El Adiós", "Un recuerdo de la aventura de Nibu."]
 ];
 
+// Presenta el estado de la partida y asigna una acción a cada control interactivo.
 class InterfazNibuland {
   static #indicadores = [
     ["felicidad", "★", "Felicidad"],
@@ -113,6 +114,7 @@ class InterfazNibuland {
   }
 
   actualizarCultivo(porcentaje) {
+    // Se actualiza la barra sin volver a crear los botones de Cultivo.
     const barra = this.#interfaz.querySelector("[data-progreso-cultivo]");
     if (!barra || porcentaje === null) return;
     const valor = Math.floor(porcentaje);

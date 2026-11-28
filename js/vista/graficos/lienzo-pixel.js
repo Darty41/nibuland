@@ -1,5 +1,6 @@
 "use strict";
 
+// Operaciones básicas de dibujo para los gráficos de respaldo del juego.
 class LienzoPixel {
   constructor(canvas) {
     this.contexto = canvas.getContext("2d");

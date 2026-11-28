@@ -1,5 +1,6 @@
 "use strict";
 
+// Gestiona el progreso, la bolsa y los eventos de una partida guardada en el navegador.
 class Partida {
   static #clave = "nibuland.partida.v2";
   #nibu;
@@ -104,6 +105,7 @@ class Partida {
     return progreso >= 100 / 3 ? "hoja" : "semilla";
   }
   get progresoCultivo() {
+    // La marca de siembra permite calcular el progreso aunque se cierre Cultivo o el juego.
     if (!this.#eventos.siembra) return null;
     return Math.min(100, Math.max(0, (Date.now() - this.#eventos.siembra) * 100 / CRECIMIENTO));
   }
@@ -310,6 +312,7 @@ class Partida {
   }
 
   guardar() {
+    // Se guardan datos simples para reconstruir la partida al abrir el juego.
     const datos = {
       ...this.#nibu.toJSON(),
       inicio: this.#iniciada,
