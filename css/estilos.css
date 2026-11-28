@@ -165,6 +165,10 @@ button:disabled {opacity:.55; cursor:default}
 .etapa-album img {width:3.6em; height:4em; flex:none; object-fit:contain}
 .etapa-album small {display:block; color:#731536}
 .etapa-album[aria-current] {font-weight:700}
+@media (aspect-ratio > 3/4) {
+  .pagina-album:first-child {font-size:1.12em; padding-top:12%}
+  .etapa-album img {width:4.55em; height:4.8em}
+}
 .titulo-album {top:5%; width:90%; text-align:center; color:#fff1cc}
 .entrada-recuerdo {
   display:block; width:100%; min-height:34px; border:0; background:none; box-shadow:none;
