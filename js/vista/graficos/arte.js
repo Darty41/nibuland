@@ -154,7 +154,7 @@ class ArteNibuland {
   #cargarImagen(nombre, alCargar) {
     const imagen = new Image();
     imagen.addEventListener("load", alCargar, { once: true });
-    imagen.src = `assets/${nombre}?v=originales`;
+    imagen.src = `assets/${nombre}?v=originales-2`;
     return imagen;
   }
 
