@@ -188,7 +188,7 @@ dialog::backdrop {background:#23152499}
     url("../assets/destello-01.png") 63% 53%/.7rem auto no-repeat;
 }
 [data-vista="limpiar"] progress {width:min(10em,30cqw); accent-color:#ce5e87; vertical-align:middle}
-.caldero {display:block; width:4.2em; height:3.4em}
+.caldero {display:block; width:5.6em; height:4.5em}
 .caldero img {width:100%; height:100%; object-fit:contain}
 .mandos-alquimia {bottom:4%; width:min(32em,90%); display:flex; justify-content:center; gap:.6em}
 [data-vista="alquimia"] #nibu {top:auto; bottom:26%; left:31%; width:10%; animation:none}
