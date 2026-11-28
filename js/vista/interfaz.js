@@ -41,7 +41,9 @@ class InterfazNibuland {
 
     const conIndicadores = !["portada", "historia", "album", "estado", "evolucion", "evolucion-lista"].includes(vista);
     const indicadores = conIndicadores ? this.#hud(partida.nibu) : "";
-    this.#interfaz.innerHTML = indicadores + this.#contenido(vista, partida, {
+    const mostrarAvisos = conIndicadores && !["bosque", "encuentro", "visita-juego", "visita-fin"].includes(vista);
+    const aviso = mostrarAvisos ? `<div data-aviso-visita>${this.#botonVisita(partida, true)}</div>` : "";
+    this.#interfaz.innerHTML = indicadores + aviso + this.#contenido(vista, partida, {
       regreso, mensaje, pulsos, ingrediente, resultadoAlquimia, visitante, regalo, recolectados, despertar
     });
 
@@ -91,6 +93,10 @@ class InterfazNibuland {
     if (panel) panel.outerHTML = this.#hud(partida.nibu);
     const limpieza = this.#interfaz.querySelector("[data-progreso-limpieza]");
     if (limpieza) limpieza.value = partida.nibu.limpieza;
+    const aviso = this.#interfaz.querySelector("[data-aviso-visita]");
+    if (aviso && (aviso.firstElementChild?.dataset.visitante ?? "") !== (partida.visita ?? "")) {
+      aviso.innerHTML = this.#botonVisita(partida, true);
+    }
 
     for (const [campo] of InterfazNibuland.#indicadores) {
       const valor = this.#interfaz.querySelector(`[data-indicador="${campo}"]`);
@@ -172,13 +178,21 @@ class InterfazNibuland {
     const saludo = partida.visitaRecibida
       ? "¡Hola! Soy Nibu. ¿Qué haremos hoy?"
       : "¡Hola! Soy Nibu. Tocaron la puerta. ¡Toca el corazón para ver quién vino!";
-    return `<button type="button" class="visita" aria-label="${partida.visitaRecibida ? "Visitas" : "Visitas: una visita nueva"}" data-accion="visita">
-      ${this.#imagen("corazon-figma")}${partida.visitaRecibida ? "" : '<span class="aviso-visita" aria-hidden="true">1</span>'}</button>
+    return `${this.#botonVisita(partida)}
       <button type="button" class="pausa decorado" aria-label="Pausa" data-accion="pausa"><span class="etiqueta-boton" aria-hidden="true">Ⅱ</span></button>
       <nav class="acciones centro" aria-label="Actividades">
         ${actividades.map(([texto, accion]) => this.boton(texto, accion)).join("")}
       </nav>
       ${this.#dialogo(mensaje || saludo)}`;
+  }
+
+  #botonVisita(partida, soloActiva = false) {
+    const id = partida.visita;
+    if (!id && soloActiva) return "";
+    const nombre = id ? VISITANTES[id].nombre : "";
+    return `<button type="button" class="visita" data-accion="visita" data-visitante="${id ?? ""}"
+      aria-label="${nombre ? `Visita de ${nombre}` : "Visitas"}">
+      ${this.#imagen("corazon-figma")}${nombre ? '<span class="aviso-visita" aria-hidden="true">1</span>' : ""}</button>`;
   }
 
   #cultivo(partida) {

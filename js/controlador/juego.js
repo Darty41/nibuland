@@ -217,7 +217,7 @@ class JuegoNibuland {
 
   #mostrarVisita() {
     if (!this.#partida.visita) {
-      this.#aviso("Visitas", "El bosque está tranquilo. Una visita puede llegar cada 15 a 20 minutos.", "Cerrar");
+      this.#aviso("Visitas", "El bosque está tranquilo. Las visitas llegan cada 15 minutos mientras Nibu está despierto.", "Cerrar");
     } else if (!this.#puedeHacerActividad()) {
       this.#aviso("Nibu tiene sueño", "Descansa antes de jugar con la visita.");
     } else {

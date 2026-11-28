@@ -476,7 +476,7 @@ class Partida {
     if (eventos.visita || ahora < eventos.proximaVisita || this.#estaDurmiendo(ahora)) return false;
     eventos.visita = Math.random() < .5 ? "mefy" : "momoy";
     eventos.finVisita = ahora + (this.#nibu.emocion === "Enojada" ? MINUTO : 3 * MINUTO);
-    eventos.proximaVisita = ahora + (15 + Math.floor(Math.random() * 6)) * MINUTO;
+    eventos.proximaVisita = ahora + 15 * MINUTO;
     return true;
   }
 
