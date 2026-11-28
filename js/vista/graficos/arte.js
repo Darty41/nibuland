@@ -4,6 +4,7 @@ class ArteNibuland {
   static #escenas = new Map([
     ["cultivo", "huerto"],
     ["descanso", "dormitorio"],
+    ["dormitorio-noche", "dormitorio-noche"],
     ["buenos-dias", "dormitorio"],
     ["alquimia", "laboratorio"],
     ["resultado-alquimia", "laboratorio"]
@@ -115,14 +116,14 @@ class ArteNibuland {
     }
   }
 
-  dibujarBosque(vista) {
+  dibujarBosque(vista = this.#vistaBosque) {
     this.#vistaBosque = vista;
     if (vista === "album") return;
     const movil = this.#formatoMovil.matches;
     const ancho = movil ? 195 : 480;
     const alto = movil ? 422 : 270;
     const horizonte = Math.round(alto * (movil ? .38 : .26));
-    const noche = vista === "descanso";
+    const noche = vista === "dormitorio-noche";
     const nombre = ArteNibuland.#escenas.get(vista) ?? "fondo";
     const fondo = this.#obtenerFondo(nombre, movil);
 
@@ -160,7 +161,7 @@ class ArteNibuland {
 
   #obtenerFondo(nombre, movil) {
     const formato = movil ? "movil" : "escritorio";
-    const extension = movil || nombre === "dormitorio" ? "jpg" : "png";
+    const extension = nombre !== "dormitorio-noche" && (movil || nombre === "dormitorio") ? "jpg" : "png";
     const archivo = `${nombre}-${formato}.${extension}`;
     if (!this.#fondos.has(archivo)) {
       const fondo = this.#cargarImagen(archivo, () => {

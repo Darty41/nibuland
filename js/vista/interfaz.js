@@ -37,7 +37,7 @@ class InterfazNibuland {
   } = {}) {
     this.#mundo.dataset.vista = vista;
     this.#mundo.dataset.gloria = String(partida.gloria);
-    this.#arte.dibujarBosque(vista);
+    this.#arte.dibujarBosque(vista === "descanso" && partida.durmiendo ? "dormitorio-noche" : vista);
 
     const conIndicadores = !["portada", "historia", "album", "estado", "evolucion", "evolucion-lista"].includes(vista);
     const indicadores = conIndicadores ? this.#hud(partida.nibu) : "";

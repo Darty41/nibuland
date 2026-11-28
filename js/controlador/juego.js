@@ -107,7 +107,7 @@ class JuegoNibuland {
       evento.preventDefault();
       this.#procesar("cerrar");
     });
-    window.addEventListener("resize", () => this.#arte.dibujarBosque(this.#vista));
+    window.addEventListener("resize", () => this.#arte.dibujarBosque());
     window.addEventListener("pagehide", () => {
       this.#partida.avanzarTiempo();
       this.#partida.guardar();
