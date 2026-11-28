@@ -302,17 +302,6 @@ class Partida {
       sigueLaNoche !== this.#estaDurmiendo(ahora) || eraGloria !== (this.#eventos.gloriaHasta > ahora);
   }
 
-  aplazarTiempo(duracion) {
-    if (duracion <= 0) return;
-    const noche = this.#noche(this.#tiempo);
-    this.#tiempo += duracion;
-    for (const clave of ["ultimaComida", "ultimaLimpieza", "ultimaActividad", "hartazgoHasta",
-      "limpiezaHasta", "finVisita", "proximaVisita", "jugandoHasta", "siembra"]) {
-      if (this.#eventos[clave]) this.#eventos[clave] += duracion;
-    }
-    if (noche && this.#tiempo >= noche.fin) this.#cerrarNoche(noche, this.#tiempo);
-  }
-
   guardar() {
     const datos = {
       ...this.#nibu.toJSON(),

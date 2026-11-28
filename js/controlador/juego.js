@@ -8,7 +8,6 @@ class JuegoNibuland {
   #vista = "portada";
   #regreso = "portada";
   #mensaje = "";
-  #pausaDesde = null;
   #disparadorModal = "";
   #pulsosPiedra = 0;
   #ingrediente = null;
@@ -110,8 +109,11 @@ class JuegoNibuland {
     });
     window.addEventListener("resize", () => this.#arte.dibujarBosque(this.#vista));
     window.addEventListener("pagehide", () => {
-      if (this.#pausaDesde !== null) this.#compensarPausa();
+      this.#partida.avanzarTiempo();
       this.#partida.guardar();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) this.#actualizarTiempo();
     });
     setInterval(() => this.#actualizarTiempo(), 1000);
   }
@@ -120,15 +122,9 @@ class JuegoNibuland {
     const vistaAnterior = this.#vista;
     const modalAbierto = this.#interfaz.modalAbierto;
 
-    if (modalAbierto) {
-      this.#interfaz.cerrarModal();
-      if (this.#pausaDesde !== null) {
-        this.#compensarPausa();
-        this.#pausaDesde = null;
-      }
-    }
+    if (modalAbierto) this.#interfaz.cerrarModal();
 
-    if (this.#pausaDesde === null && this.#partida.avanzarTiempo()) this.#partida.guardar();
+    if (this.#partida.avanzarTiempo()) this.#partida.guardar();
 
     if (this.#pantallas.has(accion)) {
       const activa = ["alquimia", "recoleccion"].includes(accion);
@@ -201,18 +197,11 @@ class JuegoNibuland {
 
   #abrirPausa() {
     this.#actualizarTiempo();
-    this.#pausaDesde = Date.now();
     this.#interfaz.mostrarModal("Pausa", "",
       this.#interfaz.boton("Continuar", "cerrar") +
       this.#interfaz.boton("Libro de recuerdos", "abrir-album") +
       this.#interfaz.boton("Cómo jugar", "como-jugar") +
       this.#interfaz.boton("Salir al inicio", "portada"), "menu-pausa");
-  }
-
-  #compensarPausa() {
-    const ahora = Date.now();
-    this.#partida.aplazarTiempo(ahora - this.#pausaDesde);
-    this.#pausaDesde = ahora;
   }
 
   #mostrarVisita() {
@@ -292,9 +281,9 @@ class JuegoNibuland {
   #actualizarTiempo() {
     const visita = this.#partida.visita;
     const banandose = this.#partida.banandose;
-    if (this.#pausaDesde === null && this.#vista === "cultivo" && !this.#interfaz.modalAbierto &&
+    if (this.#vista === "cultivo" && !this.#interfaz.modalAbierto &&
         this.#cultivoMostrado !== this.#partida.cultivo) this.#mostrarVista();
-    if (this.#pausaDesde !== null || !this.#partida.avanzarTiempo()) return;
+    if (!this.#partida.avanzarTiempo()) return;
     this.#partida.guardar();
     if (!this.#interfaz.modalAbierto && this.#vista === "descanso" && !this.#partida.durmiendo) {
       this.#partida.salirDormitorio();
