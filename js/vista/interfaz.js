@@ -221,8 +221,7 @@ class InterfazNibuland {
 
   #cultivo(partida) {
     const etapa = partida.cultivo;
-    const parcela = etapa === "cerezas" ? this.boton("Cosechar cerezas", "recoger-siembra") :
-      etapa === "hoja" ? this.#imagen("ingrediente-hoja", "Brote creciendo") : "";
+    const parcela = etapa === "cerezas" ? this.boton("Cosechar cerezas", "recoger-siembra") : "";
     const semillas = partida.ingredientes("semilla");
     const listoParaSembrar = etapa === "vacio" && semillas > 0;
     const porcentaje = partida.progresoCultivo;
