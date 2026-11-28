@@ -197,11 +197,11 @@ class JuegoNibuland {
 
   #abrirPausa() {
     this.#actualizarTiempo();
-    this.#interfaz.mostrarModal("Pausa", "",
+    this.#interfaz.mostrarMenu(
       this.#interfaz.boton("Continuar", "cerrar") +
       this.#interfaz.boton("Libro de recuerdos", "abrir-album") +
       this.#interfaz.boton("Cómo jugar", "como-jugar") +
-      this.#interfaz.boton("Salir al inicio", "portada"), "menu-pausa");
+      this.#interfaz.boton("Salir al inicio", "portada"), this.#partida);
   }
 
   #mostrarVisita() {

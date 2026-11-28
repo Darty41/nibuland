@@ -41,7 +41,7 @@ class InterfazNibuland {
 
     const conIndicadores = !["portada", "historia", "album", "estado", "evolucion", "evolucion-lista"].includes(vista);
     const indicadores = conIndicadores ? this.#hud(partida.nibu) : "";
-    const mostrarAvisos = conIndicadores && !["bosque", "encuentro", "visita-juego", "visita-fin"].includes(vista);
+    const mostrarAvisos = partida.iniciada && !["bosque", "historia", "encuentro", "visita-juego", "visita-fin"].includes(vista);
     const aviso = mostrarAvisos ? `<div data-aviso-visita>${this.#botonVisita(partida, true)}</div>` : "";
     this.#interfaz.innerHTML = indicadores + aviso + this.#contenido(vista, partida, {
       regreso, mensaje, pulsos, ingrediente, resultadoAlquimia, visitante, regalo, recolectados, despertar
@@ -64,6 +64,10 @@ class InterfazNibuland {
       ${texto ? `<p>${texto}</p>` : ""}
       ${this.#fila(botones)}`;
     if (!this.modalAbierto) this.#ventana.showModal();
+  }
+
+  mostrarMenu(botones, partida) {
+    this.mostrarModal("Pausa", `<span data-aviso-visita-menu>${this.#botonVisitaMenu(partida)}</span>`, botones, "menu-pausa");
   }
 
   cerrarModal() {
@@ -96,6 +100,10 @@ class InterfazNibuland {
     const aviso = this.#interfaz.querySelector("[data-aviso-visita]");
     if (aviso && (aviso.firstElementChild?.dataset.visitante ?? "") !== (partida.visita ?? "")) {
       aviso.innerHTML = this.#botonVisita(partida, true);
+    }
+    const avisoMenu = this.#ventana.querySelector("[data-aviso-visita-menu]");
+    if (avisoMenu && (avisoMenu.firstElementChild?.dataset.visitante ?? "") !== (partida.visita ?? "")) {
+      avisoMenu.innerHTML = this.#botonVisitaMenu(partida);
     }
 
     for (const [campo] of InterfazNibuland.#indicadores) {
@@ -193,6 +201,13 @@ class InterfazNibuland {
     return `<button type="button" class="visita" data-accion="visita" data-visitante="${id ?? ""}"
       aria-label="${nombre ? `Visita de ${nombre}` : "Visitas"}">
       ${this.#imagen("corazon-figma")}${nombre ? '<span class="aviso-visita" aria-hidden="true">1</span>' : ""}</button>`;
+  }
+
+  #botonVisitaMenu(partida) {
+    if (!partida.visita) return "";
+    const { nombre } = VISITANTES[partida.visita];
+    return `<button type="button" class="decorado" data-accion="visita" data-visitante="${partida.visita}">
+      <span class="etiqueta-boton">Visita de ${nombre}</span></button>`;
   }
 
   #cultivo(partida) {
