@@ -253,7 +253,7 @@ class Partida {
   recogerSiembra() {
     if (this.cultivo !== "cerezas") return false;
     this.#eventos.siembra = 0;
-    this.guardarCosecha("cerezas", 3);
+    this.guardarCosecha("cerezas", 2);
     return true;
   }
 
