@@ -1,7 +1,7 @@
 "use strict";
 
 class Partida {
-  static #clave = "nibuland.partida.v1";
+  static #clave = "nibuland.partida.v2";
   #nibu;
   #iniciada;
   #bolsa;
