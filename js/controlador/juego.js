@@ -13,6 +13,7 @@ class JuegoNibuland {
   #pulsosPiedra = 0;
   #ingrediente = null;
   #mezclaPendiente = null;
+  #calderoVerde = false;
   #resultadoAlquimia = null;
   #visitante = "mefy";
   #regalo = null;
@@ -200,6 +201,7 @@ class JuegoNibuland {
       pulsos: this.#pulsosPiedra,
       ingrediente: this.#ingrediente,
       mezclando: this.#mezclaPendiente !== null,
+      calderoVerde: this.#calderoVerde,
       resultadoAlquimia: this.#resultadoAlquimia,
       visitante: this.#visitante,
       regalo: this.#regalo,
@@ -245,6 +247,7 @@ class JuegoNibuland {
     if (this.#mezclaPendiente !== null || !this.#puedeHacerActividad() ||
         !this.#partida.ingredienteDesbloqueado(id) || !this.#partida.ingredientes(id)) return;
     this.#mensaje = "";
+    this.#calderoVerde = false;
     if (!this.#ingrediente || this.#ingrediente === id) {
       this.#ingrediente = this.#ingrediente === id ? null : id;
       return;
@@ -259,6 +262,7 @@ class JuegoNibuland {
       const receta = this.#partida.invocar(primero, id);
       if (receta !== undefined) {
         this.#resultadoAlquimia = receta;
+        this.#calderoVerde = receta !== null;
         this.#vista = "resultado-alquimia";
         this.#partida.guardar();
       }

@@ -33,7 +33,7 @@ class InterfazNibuland {
 
   mostrar(vista, partida, {
     regreso = "portada", mensaje = "", enfocar = false,
-    pulsos = 0, ingrediente = null, mezclando = false, resultadoAlquimia = null,
+    pulsos = 0, ingrediente = null, mezclando = false, calderoVerde = false, resultadoAlquimia = null,
     visitante = "mefy", regalo = null, recolectados = 0, despertar = ""
   } = {}) {
     this.#mundo.dataset.vista = vista;
@@ -45,7 +45,7 @@ class InterfazNibuland {
     const mostrarAvisos = partida.iniciada && !["bosque", "historia", "encuentro", "visita-juego", "visita-fin"].includes(vista);
     const aviso = mostrarAvisos ? `<div data-aviso-visita>${this.#botonVisita(partida, true)}</div>` : "";
     this.#interfaz.innerHTML = indicadores + aviso + this.#contenido(vista, partida, {
-      regreso, mensaje, pulsos, ingrediente, mezclando, resultadoAlquimia, visitante, regalo, recolectados, despertar
+      regreso, mensaje, pulsos, ingrediente, mezclando, calderoVerde, resultadoAlquimia, visitante, regalo, recolectados, despertar
     });
 
     this.#actualizarSprite(partida);
@@ -143,7 +143,7 @@ class InterfazNibuland {
     return `<button type="button" class="decorado" data-accion="${accion}"><span class="etiqueta-boton">${texto}</span></button>`;
   }
 
-  #contenido(vista, partida, { regreso, mensaje, pulsos, ingrediente, mezclando, resultadoAlquimia, visitante, regalo, recolectados, despertar }) {
+  #contenido(vista, partida, { regreso, mensaje, pulsos, ingrediente, mezclando, calderoVerde, resultadoAlquimia, visitante, regalo, recolectados, despertar }) {
     switch (vista) {
       case "portada": return this.#portada();
       case "historia": return this.#historia();
@@ -151,7 +151,7 @@ class InterfazNibuland {
       case "cultivo": return this.#cultivo(partida);
       case "limpiar": return this.#limpieza(partida);
       case "descanso": return this.#descanso();
-      case "alquimia": return this.#alquimia(partida, ingrediente, mensaje, mezclando);
+      case "alquimia": return this.#alquimia(partida, ingrediente, mensaje, mezclando, calderoVerde);
       case "recoleccion": return this.#recoleccion(partida, recolectados);
       case "resultado-alquimia": return this.#resultadoAlquimia(resultadoAlquimia);
       case "estado": return this.#estado(partida);
@@ -256,13 +256,13 @@ class InterfazNibuland {
       this.#dialogo("Zzz… Nibu recupera energía en el dormitorio. Déjala aquí de 22:00 a 06:00 para completar la noche.");
   }
 
-  #alquimia(partida, ingrediente, mensaje, mezclando) {
+  #alquimia(partida, ingrediente, mensaje, mezclando, calderoVerde) {
     const opciones = Object.entries(INGREDIENTES).map(([id, [, nombre]]) =>
       `<button class="objeto" type="button" aria-label="${nombre}" aria-pressed="${ingrediente === id}"
         data-accion="ingrediente-${id}" ${!mezclando && partida.ingredienteDesbloqueado(id) && partida.ingredientes(id) ? "" : "disabled"}>
         ${this.#imagen("objetos/ingrediente-" + id)}<span class="cantidad-ingrediente">${partida.ingredientes(id)}</span></button>`).join("");
     return `<div class="centro mesa-alquimia">
-        <span class="caldero" aria-hidden="true">${this.#imagen("objetos/caldero-rosa")}</span>
+        <span class="caldero" aria-hidden="true">${this.#imagen(calderoVerde ? "objetos/caldero-verde" : "objetos/caldero-rosa")}</span>
         <div class="ingredientes">${opciones}</div>
       </div><nav class="centro mandos-alquimia" aria-label="Alquimia">
         ${this.boton("Volver", "bosque")}${this.boton("Recolectar", "recoleccion")}${this.boton("Recetas", "recetas")}</nav>` +
