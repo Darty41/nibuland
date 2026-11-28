@@ -158,7 +158,7 @@ class InterfazNibuland {
         this.#dialogo("Vaya, me has cuidado muy bien. ¡Gracias a tu esfuerzo ahora soy un mago poderoso!");
       case "alimentar": return this.#escenaDialogo(mensaje);
       case "libro": return this.#libro(partida);
-      case "album": return this.#album(partida.recuerdos, regreso);
+      case "album": return this.#album(partida, regreso);
       case "energia": return this.#energia(partida, pulsos);
       case "hidratacion": return this.#hidratacion(partida.nibu);
       default: throw new RangeError(`Vista desconocida: ${vista}`);
@@ -366,7 +366,15 @@ class InterfazNibuland {
     return `${imagen}<span>${nombre}</span><strong class="contador-bolsa">×${cantidad}</strong>`;
   }
 
-  #album(recuerdos, regreso) {
+  #album(partida, regreso) {
+    const recuerdos = partida.recuerdos;
+    const etapas = [["Niño", "Infantil", "infantil"], ["Adolescente", "Adolescente", "adolescente"], ["Adulto", "Adulto", "adulto"]];
+    const indiceActual = etapas.findIndex(([etapa]) => etapa === partida.etapa);
+    const retratos = etapas.slice(0, indiceActual + 1).map(([, nombre, id], indice) => {
+      const actual = indice === indiceActual;
+      return `<li class="etapa-album"${actual ? ' aria-current="true"' : ""}>
+        ${this.#imagen(`nibu-${id}-normal`)}<span>${nombre}${actual ? "<small>Etapa actual</small>" : ""}</span></li>`;
+    }).join("");
     const contenido = RECUERDOS_FIGMA.map(([nombre], i) => {
       const abierto = recuerdos.includes(nombre) ||
         (i === 0 && recuerdos.includes("El primer día de Nibu")) ||
@@ -374,9 +382,16 @@ class InterfazNibuland {
       return `<button type="button" class="entrada-recuerdo" data-accion="recuerdo-${i}"
         data-abierto="${abierto}">${abierto ? "✓" : "◇"} ${nombre}</button>`;
     }).join("");
-    return `<h2 class="centro titulo-album">Libro de recuerdos</h2>` +
-      this.#panel(`<p>Recuerdos desbloqueados</p>${contenido}<p>Toca un recuerdo para verlo.</p>`) +
-      this.#volver(regreso);
+    return `<h2 class="centro titulo-album">Libro de recuerdos</h2>
+      <div class="centro libro-album">
+        <section class="pagina-album" aria-labelledby="titulo-etapas">
+          <h3 id="titulo-etapas">Etapas de Nibu</h3>
+          <p>Día ${partida.dias}</p><ol class="etapas-album">${retratos}</ol>
+        </section>
+        <section class="pagina-album" aria-labelledby="titulo-recuerdos">
+          <h3 id="titulo-recuerdos">Recuerdos</h3>${contenido}
+        </section>
+      </div>${this.#volver(regreso)}`;
   }
 
   #hud(nibu) {

@@ -141,12 +141,22 @@ button:disabled {opacity:.55; cursor:default}
   font:700 .77em/1.15 "Pixelify Sans",sans-serif;
   font-variant-numeric:tabular-nums;
 }
-[data-vista="album"] .tarjeta {
-  top:21%; left:68%; width:34%; max-height:62%;
-  overflow-wrap:anywhere; font-size:.9em;
-  background:none; border:0; box-shadow:none;
+#mundo[data-vista="album"] {background:#251b2b}
+[data-vista="album"] #bosque {visibility:hidden}
+.libro-album {
+  top:53%; transform:translate(-50%,-50%); width:min(87%,95cqh);
+  aspect-ratio:1600/1232; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  background:url("../assets/libro-original.png") center/100% 100% no-repeat;
+  image-rendering:pixelated;
 }
-[data-vista="album"] .tarjeta p {margin:.35em 0}
+.pagina-album {padding:15% 14%; min-width:0; font-size:.9em}
+.pagina-album h3 {margin:0 0 .45em; font-size:1.15em}
+.pagina-album p {margin:0 0 .45em}
+.etapas-album {list-style:none; margin:0; padding:0; display:grid; gap:.3em}
+.etapa-album {display:flex; gap:.45em; align-items:center; padding:.12em; line-height:1.15}
+.etapa-album img {width:2.35em; height:2.75em; flex:none; object-fit:contain}
+.etapa-album small {display:block; color:#731536}
+.etapa-album[aria-current] {font-weight:700}
 .titulo-album {top:5%; width:90%; text-align:center; color:#fff1cc}
 .entrada-recuerdo {
   display:block; width:100%; min-height:34px; border:0; background:none; box-shadow:none;
@@ -263,7 +273,9 @@ dialog::backdrop {background:#23152499}
   .burbujas span:nth-child(7) {--x:64.1%; --y:57%; --tamano:5.13cqw}
   .acciones {top:62%; grid-template-columns:repeat(3,max-content); gap:.45em}
   .decorado {--alto-boton:clamp(34px,11.3cqw,45px); font-size:clamp(12px,4cqw,17px); padding-inline:.35em}
-  [data-vista="album"] .tarjeta {top:25%; left:50%; width:78%; max-height:50%}
+  .libro-album {width:97%; min-height:17em}
+  .pagina-album {padding:19% 11%; font-size:clamp(11px,3.65cqw,16px)}
+  .entrada-recuerdo {padding:.3em .1em; line-height:1.15}
   .actividad-info {top:16%}
   .dialogo {bottom:4%}
   .siguiente {right:7%; bottom:19%}

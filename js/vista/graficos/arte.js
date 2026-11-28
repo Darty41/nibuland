@@ -6,8 +6,7 @@ class ArteNibuland {
     ["descanso", "dormitorio"],
     ["buenos-dias", "dormitorio"],
     ["alquimia", "laboratorio"],
-    ["resultado-alquimia", "laboratorio"],
-    ["album", "libro"]
+    ["resultado-alquimia", "laboratorio"]
   ]);
   #canvasBosque;
   #bosque;
@@ -118,6 +117,7 @@ class ArteNibuland {
 
   dibujarBosque(vista) {
     this.#vistaBosque = vista;
+    if (vista === "album") return;
     const movil = this.#formatoMovil.matches;
     const ancho = movil ? 195 : 480;
     const alto = movil ? 422 : 270;
