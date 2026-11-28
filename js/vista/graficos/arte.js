@@ -26,8 +26,8 @@ class ArteNibuland {
     this.#canvasBosque = canvasBosque;
     this.#bosque = new LienzoPixel(canvasBosque);
     this.#formatoMovil = matchMedia("(max-aspect-ratio: 3/4)");
-    this.#sprite = this.#cargarImagen("nibu.png", () => {});
-    this.#logo = this.#cargarImagen("logo.png", () => {
+    this.#sprite = this.#cargarImagen("personajes/nibu.png", () => {});
+    this.#logo = this.#cargarImagen("interfaz/logo.png", () => {
       if (this.#titulo?.isConnected) this.mostrarLogo(this.#titulo);
     });
   }
@@ -41,7 +41,7 @@ class ArteNibuland {
   }
 
   dibujarNibu(canvas, etapa = "adolescente", expresion = "normal") {
-    const archivo = `nibu-${etapa}-${expresion}.png`;
+    const archivo = `personajes/nibu-${etapa}-${expresion}.png`;
     if (!this.#sprites.has(archivo)) {
       const lienzos = new Set();
       const imagen = this.#cargarImagen(archivo, () => {
@@ -156,14 +156,14 @@ class ArteNibuland {
   #cargarImagen(nombre, alCargar) {
     const imagen = new Image();
     imagen.addEventListener("load", alCargar, { once: true });
-    imagen.src = `assets/${nombre}?v=fondos-originales`;
+    imagen.src = `assets/${nombre}`;
     return imagen;
   }
 
   #obtenerFondo(nombre, movil) {
     const formato = movil ? "movil" : "escritorio";
     const extension = nombre !== "dormitorio-noche" && (movil || nombre === "dormitorio") ? "jpg" : "png";
-    const archivo = `${nombre}-${formato}.${extension}`;
+    const archivo = `fondos/${nombre}-${formato}.${extension}`;
     if (!this.#fondos.has(archivo)) {
       const fondo = this.#cargarImagen(archivo, () => {
         if (this.#formatoMovil.matches === movil) this.dibujarBosque(this.#vistaBosque);

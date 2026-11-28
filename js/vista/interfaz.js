@@ -77,11 +77,11 @@ class InterfazNibuland {
 
   mostrarRecetario() {
     const recetas = RECETAS.map(([a, b, nombre, producto]) => `<span class="receta">
-      ${this.#imagen("ingrediente-" + a, INGREDIENTES[a][1])}
+      ${this.#imagen("objetos/ingrediente-" + a, INGREDIENTES[a][1])}
       <span>+</span>
-      ${this.#imagen("ingrediente-" + b, INGREDIENTES[b][1])}
+      ${this.#imagen("objetos/ingrediente-" + b, INGREDIENTES[b][1])}
       <span>=</span>
-      ${producto ? this.#imagenCultivo(producto, nombre) : this.#imagen("ingrediente-rana", nombre)}
+      ${producto ? this.#imagenCultivo(producto, nombre) : this.#imagen("objetos/ingrediente-rana", nombre)}
     </span>`).join("");
     this.mostrarModal("Recetario", recetas + "<small>Otras combinaciones no funcionan.</small>",
       this.boton("Cerrar", "cerrar"));
@@ -211,7 +211,7 @@ class InterfazNibuland {
     const nombre = id ? VISITANTES[id].nombre : "";
     return `<button type="button" class="visita" data-accion="visita" data-visitante="${id ?? ""}"
       aria-label="${nombre ? `Visita de ${nombre}` : "Visitas"}">
-      ${this.#imagen("corazon-figma")}${nombre ? '<span class="aviso-visita" aria-hidden="true">1</span>' : ""}</button>`;
+      ${this.#imagen("interfaz/corazon-figma")}${nombre ? '<span class="aviso-visita" aria-hidden="true">1</span>' : ""}</button>`;
   }
 
   #botonVisitaMenu(partida) {
@@ -231,7 +231,7 @@ class InterfazNibuland {
       <progress aria-label="Crecimiento de las cerezas" data-progreso-cultivo max="100" value="${Math.floor(porcentaje)}"></progress>
       <span data-valor-cultivo>${Math.floor(porcentaje)}%</span></div>`;
     return `${progreso}<div class="centro parcela-huerto">${parcela}
-      <div class="semillas-huerto">${this.#imagen("ingrediente-semilla")}
+      <div class="semillas-huerto">${this.#imagen("objetos/ingrediente-semilla")}
         <strong aria-live="polite">Semillas ×${semillas}</strong>
         ${listoParaSembrar && !partida.durmiendo ? this.boton("Sembrar", "sembrar") : ""}
       </div></div>
@@ -260,9 +260,9 @@ class InterfazNibuland {
     const opciones = Object.entries(INGREDIENTES).map(([id, [, nombre]]) =>
       `<button class="objeto" type="button" aria-label="${nombre}" aria-pressed="${ingrediente === id}"
         data-accion="ingrediente-${id}" ${!mezclando && partida.ingredienteDesbloqueado(id) && partida.ingredientes(id) ? "" : "disabled"}>
-        ${this.#imagen("ingrediente-" + id)}<span class="cantidad-ingrediente">${partida.ingredientes(id)}</span></button>`).join("");
+        ${this.#imagen("objetos/ingrediente-" + id)}<span class="cantidad-ingrediente">${partida.ingredientes(id)}</span></button>`).join("");
     return `<div class="centro mesa-alquimia">
-        <span class="caldero" aria-hidden="true">${this.#imagen("caldero-rosa")}</span>
+        <span class="caldero" aria-hidden="true">${this.#imagen("objetos/caldero-rosa")}</span>
         <div class="ingredientes">${opciones}</div>
       </div><nav class="centro mandos-alquimia" aria-label="Alquimia">
         ${this.boton("Volver", "bosque")}${this.boton("Recolectar", "recoleccion")}${this.boton("Recetas", "recetas")}</nav>` +
@@ -275,7 +275,7 @@ class InterfazNibuland {
     const opciones = Object.entries(lugares).map(([id, lugar]) => `
       <button type="button" class="objeto" data-accion="recolectar-${id}"
         aria-label="Recoger ${INGREDIENTES[id][1]}: ${lugar}" ${recolectados >= 2 || !partida.puedeRecolectar(id) ? "disabled" : ""}>
-        ${this.#imagen("ingrediente-" + id)}<small>${lugar}</small></button>`).join("");
+        ${this.#imagen("objetos/ingrediente-" + id)}<small>${lugar}</small></button>`).join("");
     return this.#panel(`<h2>Recolectar ingredientes</h2><p>${recolectados}/2 recogidos</p>
       <div class="recoleccion-objetos">${opciones}</div>${this.#fila(this.boton("Volver", "alquimia"))}`);
   }
@@ -284,10 +284,10 @@ class InterfazNibuland {
     if (!receta) return this.#panel(`<h2>La mezcla falló</h2><p>Esos ingredientes no combinan. Revisa el recetario.</p>
       ${this.#fila(this.boton("Recetas", "recetas") + this.boton("Reintentar", "alquimia"))}`);
     const producto = receta[3];
-    const icono = producto ? this.#imagenCultivo(producto) : this.#imagen("ingrediente-rana");
+    const icono = producto ? this.#imagenCultivo(producto) : this.#imagen("objetos/ingrediente-rana");
     const controles = (producto ? this.boton("Dar a Nibu", `dar-${producto}`) : "") + this.boton("Otra mezcla", "alquimia");
     return `<div class="centro premio-alquimia" aria-hidden="true">${icono}</div>
-      <div class="centro mesa-alquimia" aria-hidden="true"><span class="caldero">${this.#imagen("caldero-verde")}</span></div>` +
+      <div class="centro mesa-alquimia" aria-hidden="true"><span class="caldero">${this.#imagen("objetos/caldero-verde")}</span></div>` +
       this.#panel(`<h2>${producto ? "¡Hechizo logrado!" : "¡Ups, una rana!"}</h2>
         <p>${producto ? `Creaste: ${receta[2]}. XP +10.` : "Aprendiste de la mezcla. XP +25."}</p>${this.#fila(controles)}`);
   }
@@ -297,15 +297,15 @@ class InterfazNibuland {
   }
 
   #imagen(nombre, alternativo = "") {
-    return `<img src="assets/${nombre}.png?v=originales" alt="${this.#escaparTexto(alternativo).replaceAll('"', '&quot;')}" draggable="false">`;
+    return `<img src="assets/${nombre}.png" alt="${this.#escaparTexto(alternativo).replaceAll('"', '&quot;')}" draggable="false">`;
   }
 
   #imagenCultivo(id, alternativo = "") {
-    return this.#imagen(`ingrediente-${({ cerezas: "fruta", flor: "planta", caramelo: "caramelo" })[id]}`, alternativo);
+    return this.#imagen(`objetos/ingrediente-${({ cerezas: "fruta", flor: "planta", caramelo: "caramelo" })[id]}`, alternativo);
   }
 
   #visitante(id) {
-    return `<img class="mefy-original" src="assets/${id}.png" alt="${VISITANTES[id].nombre}" draggable="false">`;
+    return `<img class="mefy-original" src="assets/personajes/${id}.png" alt="${VISITANTES[id].nombre}" draggable="false">`;
   }
 
   #estado(partida) {
@@ -363,7 +363,7 @@ class InterfazNibuland {
     }).join("");
     const ingredientes = Object.entries(INGREDIENTES).map(([id, [, nombre]]) => {
       const cantidad = partida.ingredientes(id);
-      const ficha = this.#contenidoFichaBolsa(this.#imagen("ingrediente-" + id), nombre, cantidad);
+      const ficha = this.#contenidoFichaBolsa(this.#imagen("objetos/ingrediente-" + id), nombre, cantidad);
       if (id === "agua") {
         return `<li><button type="button" class="ficha-bolsa ficha-bolsa-usable" data-accion="dar-agua"
           ${cantidad ? "" : "disabled"} aria-label="Dar agua a Nibu. En la bolsa: ${cantidad}.">${ficha}</button></li>`;
@@ -389,7 +389,7 @@ class InterfazNibuland {
     const retratos = etapas.slice(0, indiceActual + 1).map(([, nombre, id], indice) => {
       const actual = indice === indiceActual;
       return `<li class="etapa-album"${actual ? ' aria-current="true"' : ""}>
-        ${this.#imagen(`nibu-${id}-normal`)}<span>${nombre}${actual ? "<small>Etapa actual</small>" : ""}</span></li>`;
+        ${this.#imagen(`personajes/nibu-${id}-normal`)}<span>${nombre}${actual ? "<small>Etapa actual</small>" : ""}</span></li>`;
     }).join("");
     const contenido = RECUERDOS_FIGMA.map(([nombre], i) => {
       const abierto = recuerdos.includes(nombre) ||
@@ -413,7 +413,7 @@ class InterfazNibuland {
   #hud(nibu) {
     const valores = InterfazNibuland.#indicadores.filter(([campo]) => campo !== "limpieza").map(([campo, , nombre]) => {
       const porcentaje = Math.round(nibu[campo]);
-      return `<span aria-label="${nombre} ${porcentaje}%"><b aria-hidden="true">${this.#imagen("hud-" + campo)}</b>${porcentaje}%</span>`;
+      return `<span aria-label="${nombre} ${porcentaje}%"><b aria-hidden="true">${this.#imagen("interfaz/hud-" + campo)}</b>${porcentaje}%</span>`;
     });
     return `<div class="centro panel hud" aria-label="Estado de Nibu">${valores.join("")}</div>`;
   }
@@ -436,7 +436,7 @@ class InterfazNibuland {
 
   #dialogo(texto) {
     return `<div class="dialogo centro">
-      <img class="retrato-original" src="assets/hud-retrato.png" alt="">
+      <img class="retrato-original" src="assets/interfaz/hud-retrato.png" alt="">
       <p class="panel" role="status">${this.#escaparTexto(texto)}</p>
     </div>`;
   }

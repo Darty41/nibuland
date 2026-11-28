@@ -1,6 +1,6 @@
 @font-face {
   font-family:"Pixelify Sans";
-  src:url("../assets/PixelifySans.ttf") format("truetype");
+  src:url("../assets/tipografias/PixelifySans.ttf") format("truetype");
   font-style:normal;
   font-weight:400 700;
   font-display:swap;
@@ -52,7 +52,7 @@ button:focus-visible {outline:3px solid #fff6ab; outline-offset:3px}
 .decorado {
   --alto-boton:clamp(36px,3.5cqw,68px);
   --extremo:calc(var(--alto-boton) * .51064);
-  --arte-boton:url("../assets/boton-normal.png");
+  --arte-boton:url("../assets/interfaz/boton-normal.png");
   display:inline-grid; place-items:center;
   min-height:var(--alto-boton);
   padding:.1em .42em .23em;
@@ -67,9 +67,9 @@ button:focus-visible {outline:3px solid #fff6ab; outline-offset:3px}
   background:none;
   image-rendering:pixelated;
 }
-.decorado:hover:not(:disabled) {--arte-boton:url("../assets/boton-sobre.png"); background:none}
+.decorado:hover:not(:disabled) {--arte-boton:url("../assets/interfaz/boton-sobre.png"); background:none}
 .decorado:active:not(:disabled) {
-  --arte-boton:url("../assets/boton-pulsado.png");
+  --arte-boton:url("../assets/interfaz/boton-pulsado.png");
   transform:none;
   box-shadow:none;
 }
@@ -103,7 +103,7 @@ button:disabled {opacity:.55; cursor:default}
 .dialogo p {
   margin:0; flex:1; min-height:5em; font-size:.92em;
   background:none; box-shadow:none; border:6px solid transparent;
-  border-image:url("../assets/dialogo-illustrator.png") 6 fill stretch;
+  border-image:url("../assets/interfaz/dialogo-illustrator.png") 6 fill stretch;
   padding:.65em .75em;
 }
 [data-vista="cultivo"] .dialogo,[data-vista="alquimia"] .dialogo {bottom:12%}
@@ -156,7 +156,7 @@ button:disabled {opacity:.55; cursor:default}
 .libro-album {
   top:53%; transform:translate(-50%,-50%); width:min(90%,108cqh);
   aspect-ratio:1600/1232; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
-  background:url("../assets/libro-original.png") center/100% 100% no-repeat;
+  background:url("../assets/interfaz/libro-original.png") center/100% 100% no-repeat;
   image-rendering:pixelated;
 }
 .pagina-album {padding:15% 14%; min-width:0; font-size:.9em}
@@ -207,9 +207,9 @@ dialog::backdrop {background:#23152499}
 [data-gloria="true"] #nibu {filter:drop-shadow(0 0 .6em #ffe791)}
 [data-gloria="true"] #interfaz::before {
   content:""; position:absolute; inset:0; pointer-events:none;
-  background:url("../assets/destello-01.png") 23% 22%/1rem auto no-repeat,
-    url("../assets/destello-01.png") 70% 21%/.75rem auto no-repeat,
-    url("../assets/destello-01.png") 63% 53%/.7rem auto no-repeat;
+  background:url("../assets/interfaz/destello-01.png") 23% 22%/1rem auto no-repeat,
+    url("../assets/interfaz/destello-01.png") 70% 21%/.75rem auto no-repeat,
+    url("../assets/interfaz/destello-01.png") 63% 53%/.7rem auto no-repeat;
 }
 [data-vista="limpiar"] progress {width:min(10em,30cqw); accent-color:#ce5e87; vertical-align:middle}
 .caldero {display:block; width:5.6em; height:4.5em}
@@ -244,7 +244,7 @@ dialog::backdrop {background:#23152499}
 [data-vista="resultado-alquimia"] .tarjeta {top:auto; bottom:8%}
 .premio-alquimia {top:29%; font-size:clamp(34px,5cqw,90px)}
 .titulo-evento {top:17%; width:90%; text-align:center; color:#fff3c3; text-shadow:2px 2px #512344}
-.titulo-evento::before,.titulo-evento::after {content:""; display:inline-block; width:.7em; height:.7em; margin-inline:.35em; background:url("../assets/destello-01.png") center / contain no-repeat}
+.titulo-evento::before,.titulo-evento::after {content:""; display:inline-block; width:.7em; height:.7em; margin-inline:.35em; background:url("../assets/interfaz/destello-01.png") center / contain no-repeat}
 .opciones-evento {bottom:19%; display:flex; gap:.5em; white-space:nowrap}
 [data-vista="evolucion"] #bosque,[data-vista="evolucion-lista"] #bosque {filter:brightness(.65)}
 [data-vista="estado"] #nibu {visibility:hidden}
@@ -293,7 +293,7 @@ dialog::backdrop {background:#23152499}
   .pagina-album {
     width:64%; min-height:32cqh; padding:1.5em 1.8em;
     font-size:clamp(11px,3.65cqw,16px);
-    background:url("../assets/libro-original.png") left center/200% 100% no-repeat;
+    background:url("../assets/interfaz/libro-original.png") left center/200% 100% no-repeat;
   }
   .pagina-album:first-child {justify-self:end}
   .pagina-album:last-child {justify-self:start; background-position:right center}
