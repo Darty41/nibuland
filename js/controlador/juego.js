@@ -321,5 +321,3 @@ class JuegoNibuland {
     this.#interfaz.actualizarIndicadores(this.#partida);
   }
 }
-
-new JuegoNibuland(document.querySelector("#mundo")).iniciar();

@@ -255,7 +255,7 @@ class InterfazNibuland {
   }
 
   #imagen(nombre, alternativo = "") {
-    return `<img src="assets/${nombre}.png" alt="${this.#escaparTexto(alternativo).replaceAll('"', '&quot;')}" draggable="false">`;
+    return `<img src="assets/${nombre}.png?v=originales" alt="${this.#escaparTexto(alternativo).replaceAll('"', '&quot;')}" draggable="false">`;
   }
 
   #imagenCultivo(id, alternativo = "") {
