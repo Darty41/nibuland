@@ -154,13 +154,14 @@ class ArteNibuland {
   #cargarImagen(nombre, alCargar) {
     const imagen = new Image();
     imagen.addEventListener("load", alCargar, { once: true });
-    imagen.src = `assets/${nombre}?v=originales-2`;
+    imagen.src = `assets/${nombre}?v=fondos-originales`;
     return imagen;
   }
 
   #obtenerFondo(nombre, movil) {
     const formato = movil ? "movil" : "escritorio";
-    const archivo = `${nombre}-${formato}.png`;
+    const extension = movil || nombre === "dormitorio" ? "jpg" : "png";
+    const archivo = `${nombre}-${formato}.${extension}`;
     if (!this.#fondos.has(archivo)) {
       const fondo = this.#cargarImagen(archivo, () => {
         if (this.#formatoMovil.matches === movil) this.dibujarBosque(this.#vistaBosque);
