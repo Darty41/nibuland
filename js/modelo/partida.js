@@ -148,8 +148,8 @@ class Partida {
     return { id, regalo };
   }
 
-  guardarCosecha(id) {
-    this.#bolsa[id]++;
+  guardarCosecha(id, cantidad = 1) {
+    this.#bolsa[id] += cantidad;
     this.#recordar("La primera cosecha");
   }
 
@@ -253,7 +253,7 @@ class Partida {
   recogerSiembra() {
     if (this.cultivo !== "cerezas") return false;
     this.#eventos.siembra = 0;
-    this.guardarCosecha("cerezas");
+    this.guardarCosecha("cerezas", 3);
     return true;
   }
 

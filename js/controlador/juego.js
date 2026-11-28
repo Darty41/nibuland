@@ -62,7 +62,7 @@ class JuegoNibuland {
     },
     "recoger-siembra": () => {
       if (this.#vista === "cultivo" && this.#partida.recogerSiembra()) {
-        this.#aviso("¡Cosechaste cerezas!", "Guardaste las cerezas en la Bolsa.");
+        this.#aviso("¡Cosechaste 3 cerezas!", "Guardaste las cerezas en la Bolsa.");
       }
     },
     dormir: () => {
