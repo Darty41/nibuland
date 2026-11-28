@@ -98,10 +98,14 @@ class Partida {
   get gloria() { return this.#eventos.gloriaHasta > Date.now(); }
   get banandose() { return this.#eventos.limpiezaHasta > 0; }
   get cultivo() {
-    if (!this.#eventos.siembra) return "vacio";
-    const transcurrido = Date.now() - this.#eventos.siembra;
-    if (transcurrido >= CRECIMIENTO) return "planta";
-    return transcurrido >= CRECIMIENTO / 3 ? "hoja" : "semilla";
+    const progreso = this.progresoCultivo;
+    if (progreso === null) return "vacio";
+    if (progreso === 100) return "cerezas";
+    return progreso >= 100 / 3 ? "hoja" : "semilla";
+  }
+  get progresoCultivo() {
+    if (!this.#eventos.siembra) return null;
+    return Math.min(100, Math.max(0, (Date.now() - this.#eventos.siembra) * 100 / CRECIMIENTO));
   }
   get hartazgo() { return this.#eventos.hartazgoHasta > Date.now(); }
 
@@ -247,9 +251,9 @@ class Partida {
   }
 
   recogerSiembra() {
-    if (this.cultivo !== "planta") return false;
+    if (this.cultivo !== "cerezas") return false;
     this.#eventos.siembra = 0;
-    this.guardarCosecha("flor");
+    this.guardarCosecha("cerezas");
     return true;
   }
 

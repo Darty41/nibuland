@@ -112,6 +112,15 @@ class InterfazNibuland {
     }
   }
 
+  actualizarCultivo(porcentaje) {
+    const barra = this.#interfaz.querySelector("[data-progreso-cultivo]");
+    if (!barra || porcentaje === null) return;
+    const valor = Math.floor(porcentaje);
+    if (barra.value === valor) return;
+    barra.value = valor;
+    this.#interfaz.querySelector("[data-valor-cultivo]").textContent = `${valor}%`;
+  }
+
   #actualizarSprite(partida) {
     const vista = this.#mundo.dataset.vista;
     const etapa = vista === "portada" ? "adolescente" : vista === "historia" || partida.etapa === "Niño"
@@ -213,18 +222,22 @@ class InterfazNibuland {
   #cultivo(partida) {
     const etapa = partida.cultivo;
     const parcela = etapa === "vacio" ? "" :
-      etapa === "planta" ? this.boton("Cosechar planta", "recoger-siembra")
+      etapa === "cerezas" ? this.boton("Cosechar cerezas", "recoger-siembra")
         : this.#imagen("ingrediente-" + etapa, etapa === "hoja" ? "Brote creciendo" : "Semilla plantada");
     const semillas = partida.ingredientes("semilla");
     const listoParaSembrar = etapa === "vacio" && semillas > 0;
-    return `<div class="centro parcela-huerto">${parcela}
+    const porcentaje = partida.progresoCultivo;
+    const progreso = porcentaje === null ? "" : `<div class="centro panel progreso-cultivo">
+      <progress aria-label="Crecimiento de las cerezas" data-progreso-cultivo max="100" value="${Math.floor(porcentaje)}"></progress>
+      <span data-valor-cultivo>${Math.floor(porcentaje)}%</span></div>`;
+    return `${progreso}<div class="centro parcela-huerto">${parcela}
       <div class="semillas-huerto">${this.#imagen("ingrediente-semilla")}
         <strong aria-live="polite">Semillas ×${semillas}</strong>
         ${listoParaSembrar && !partida.durmiendo ? this.boton("Sembrar", "sembrar") : ""}
       </div></div>
       ${this.#dialogo(etapa === "vacio" ?
-        (semillas ? "Usa una semilla para sembrar una planta." : "Consigue semillas en Alquimia, en la pantalla Recolectar, desde el nivel 4.") :
-        etapa === "planta" ? "¡Tu planta está lista para cosechar!" : "Tu planta está creciendo. Puedes volver más tarde.")}
+        (semillas ? "Siembra una semilla para cultivar cerezas." : "Consigue semillas en Alquimia, en la pantalla Recolectar, desde el nivel 4.") :
+        etapa === "cerezas" ? "¡Las cerezas están listas para cosechar!" : "Tu cultivo está creciendo. Puedes volver más tarde.")}
       ${this.#volver("bosque")}<div class="bolsa-huerto">${this.boton("Bolsa", "libro")}</div>`;
   }
 

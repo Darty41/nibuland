@@ -62,7 +62,7 @@ class JuegoNibuland {
     },
     "recoger-siembra": () => {
       if (this.#vista === "cultivo" && this.#partida.recogerSiembra()) {
-        this.#aviso("¡La planta creció!", "Guardaste la planta cosechada en la bolsa.");
+        this.#aviso("¡Cosechaste cerezas!", "Guardaste las cerezas en la Bolsa.");
       }
     },
     dormir: () => {
@@ -281,8 +281,10 @@ class JuegoNibuland {
   #actualizarTiempo() {
     const visita = this.#partida.visita;
     const banandose = this.#partida.banandose;
-    if (this.#vista === "cultivo" && !this.#interfaz.modalAbierto &&
-        this.#cultivoMostrado !== this.#partida.cultivo) this.#mostrarVista();
+    if (this.#vista === "cultivo" && !this.#interfaz.modalAbierto) {
+      if (this.#cultivoMostrado !== this.#partida.cultivo) this.#mostrarVista();
+      else this.#interfaz.actualizarCultivo(this.#partida.progresoCultivo);
+    }
     if (!this.#partida.avanzarTiempo()) return;
     this.#partida.guardar();
     if (!this.#interfaz.modalAbierto && this.#vista === "descanso" && !this.#partida.durmiendo) {
