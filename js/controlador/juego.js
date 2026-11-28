@@ -11,6 +11,7 @@ class JuegoNibuland {
   #disparadorModal = "";
   #pulsosPiedra = 0;
   #ingrediente = null;
+  #mezclaPendiente = null;
   #resultadoAlquimia = null;
   #visitante = "mefy";
   #regalo = null;
@@ -167,6 +168,11 @@ class JuegoNibuland {
     }
 
     if (vistaAnterior === "descanso" && this.#vista !== vistaAnterior) this.#partida.salirDormitorio();
+    if (vistaAnterior === "alquimia" && this.#vista !== vistaAnterior && this.#mezclaPendiente !== null) {
+      clearTimeout(this.#mezclaPendiente);
+      this.#mezclaPendiente = null;
+      this.#mensaje = "";
+    }
     this.#partida.guardar();
     if (this.#interfaz.modalAbierto) {
       if (!modalAbierto) this.#disparadorModal = accion;
@@ -192,6 +198,7 @@ class JuegoNibuland {
       enfocar,
       pulsos: this.#pulsosPiedra,
       ingrediente: this.#ingrediente,
+      mezclando: this.#mezclaPendiente !== null,
       resultadoAlquimia: this.#resultadoAlquimia,
       visitante: this.#visitante,
       regalo: this.#regalo,
@@ -234,17 +241,27 @@ class JuegoNibuland {
   }
 
   #mezclar(id) {
-    if (!this.#puedeHacerActividad() || !this.#partida.ingredienteDesbloqueado(id) || !this.#partida.ingredientes(id)) return;
+    if (this.#mezclaPendiente !== null || !this.#puedeHacerActividad() ||
+        !this.#partida.ingredienteDesbloqueado(id) || !this.#partida.ingredientes(id)) return;
     this.#mensaje = "";
     if (!this.#ingrediente || this.#ingrediente === id) {
       this.#ingrediente = this.#ingrediente === id ? null : id;
       return;
     }
-    const receta = this.#partida.invocar(this.#ingrediente, id);
+    const primero = this.#ingrediente;
     this.#ingrediente = null;
-    if (receta === undefined) return;
-    this.#resultadoAlquimia = receta;
-    this.#vista = "resultado-alquimia";
+    this.#mensaje = "El hechizo se está preparando…";
+    this.#mezclaPendiente = setTimeout(() => {
+      this.#mezclaPendiente = null;
+      this.#mensaje = "";
+      const receta = this.#partida.invocar(primero, id);
+      if (receta !== undefined) {
+        this.#resultadoAlquimia = receta;
+        this.#vista = "resultado-alquimia";
+        this.#partida.guardar();
+      }
+      this.#mostrarVista(!this.#interfaz.modalAbierto);
+    }, 3000);
   }
 
   #aviso(titulo, mensaje, etiqueta = "Continuar") {
