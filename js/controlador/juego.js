@@ -74,8 +74,13 @@ class JuegoNibuland {
       this.#vista = "buenos-dias";
     },
     "dar-agua": () => {
-      this.#partida.hidratar();
-      this.#aviso("¡Gracias por el agua!", `Hidratación actual · ${this.#partida.nibu.hidratacion}%`);
+      if (this.#partida.hidratar()) {
+        this.#aviso("¡Gracias por el agua!", `Hidratación actual · ${this.#partida.nibu.hidratacion}%`);
+      } else if (this.#partida.nibu.hidratacion >= 100) {
+        this.#aviso("Nibu ya está hidratado", "El agua sigue en la Bolsa.");
+      } else {
+        this.#aviso("Necesitas agua", "Puedes recogerla en Alquimia → Recolectar.");
+      }
     },
     "absorber-energia": () => {
       if (this.#partida.absorberEnergia()) this.#pulsosPiedra = 0;
@@ -132,7 +137,7 @@ class JuegoNibuland {
         this.#aviso("Nibu tiene sueño", "Visita el dormitorio para recuperar energía.");
       } else {
         this.#vista = accion;
-        if (accion === "bosque") this.#mensaje = "";
+        if (accion === "bosque" || accion === "alquimia") this.#mensaje = "";
         if (accion === "limpiar") this.#partida.limpiar();
         if (accion === "descanso") this.#partida.comenzarDescanso();
         if (accion === "recoleccion" && vistaAnterior !== accion) this.#recolectados = 0;
@@ -230,6 +235,7 @@ class JuegoNibuland {
 
   #mezclar(id) {
     if (!this.#puedeHacerActividad() || !this.#partida.ingredienteDesbloqueado(id) || !this.#partida.ingredientes(id)) return;
+    this.#mensaje = "";
     if (!this.#ingrediente || this.#ingrediente === id) {
       this.#ingrediente = this.#ingrediente === id ? null : id;
       return;
@@ -256,7 +262,8 @@ class JuegoNibuland {
       case "dar":
         if (this.#vista === "resultado-alquimia" && this.#resultadoAlquimia?.[3] === id) {
           const hartazgo = this.#partida.aplicarHechizo(this.#resultadoAlquimia);
-          this.#agradecerComida(hartazgo, "¡Funcionó el hechizo! Gracias por cuidarme.");
+          this.#resultadoAlquimia = null;
+          this.#agradecerComida(hartazgo, "¡Funcionó el hechizo! Puedes preparar otra mezcla.", "alquimia");
         } else {
           this.#agradecerComida(this.#partida.darCosecha(id));
         }
@@ -269,9 +276,9 @@ class JuegoNibuland {
     }
   }
 
-  #agradecerComida(hartazgo, agradecimiento = "¡Ñam, ñam! Gracias por cuidarme.") {
+  #agradecerComida(hartazgo, agradecimiento = "¡Ñam, ñam! Gracias por cuidarme.", destino = "alimentar") {
     this.#mensaje = hartazgo ? "¡Estoy llenísimo! Me recuperaré del hartazgo en 15 minutos." : agradecimiento;
-    this.#vista = "alimentar";
+    this.#vista = destino;
   }
 
   #puedeHacerActividad() {

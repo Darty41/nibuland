@@ -149,7 +149,7 @@ class InterfazNibuland {
       case "cultivo": return this.#cultivo(partida);
       case "limpiar": return this.#limpieza(partida);
       case "descanso": return this.#descanso();
-      case "alquimia": return this.#alquimia(partida, ingrediente);
+      case "alquimia": return this.#alquimia(partida, ingrediente, mensaje);
       case "recoleccion": return this.#recoleccion(partida, recolectados);
       case "resultado-alquimia": return this.#resultadoAlquimia(resultadoAlquimia);
       case "estado": return this.#estado(partida);
@@ -255,7 +255,7 @@ class InterfazNibuland {
       this.#dialogo("Zzz… Nibu recupera energía en el dormitorio. Déjala aquí de 22:00 a 06:00 para completar la noche.");
   }
 
-  #alquimia(partida, ingrediente) {
+  #alquimia(partida, ingrediente, mensaje) {
     const opciones = Object.entries(INGREDIENTES).map(([id, [, nombre]]) =>
       `<button class="objeto" type="button" aria-label="${nombre}" aria-pressed="${ingrediente === id}"
         data-accion="ingrediente-${id}" ${partida.ingredienteDesbloqueado(id) && partida.ingredientes(id) ? "" : "disabled"}>
@@ -265,8 +265,8 @@ class InterfazNibuland {
         <div class="ingredientes">${opciones}</div>
       </div><nav class="centro mandos-alquimia" aria-label="Alquimia">
         ${this.boton("Volver", "bosque")}${this.boton("Recolectar", "recoleccion")}${this.boton("Recetas", "recetas")}</nav>` +
-      this.#dialogo(ingrediente ? `${INGREDIENTES[ingrediente][1]} en el caldero. Toca el segundo ingrediente.` :
-        "Recoge ingredientes y toca dos para mezclarlos. Abre el recetario para ver las combinaciones.");
+      this.#dialogo(mensaje || (ingrediente ? `${INGREDIENTES[ingrediente][1]} en el caldero. Toca el segundo ingrediente.` :
+        "Recoge ingredientes y toca dos para mezclarlos. Abre el recetario para ver las combinaciones."));
   }
 
   #recoleccion(partida, recolectados) {
@@ -362,9 +362,12 @@ class InterfazNibuland {
     }).join("");
     const ingredientes = Object.entries(INGREDIENTES).map(([id, [, nombre]]) => {
       const cantidad = partida.ingredientes(id);
-      return `<li class="ficha-bolsa">
-        ${this.#contenidoFichaBolsa(this.#imagen("ingrediente-" + id), nombre, cantidad)}
-      </li>`;
+      const ficha = this.#contenidoFichaBolsa(this.#imagen("ingrediente-" + id), nombre, cantidad);
+      if (id === "agua") {
+        return `<li><button type="button" class="ficha-bolsa ficha-bolsa-usable" data-accion="dar-agua"
+          ${cantidad ? "" : "disabled"} aria-label="Dar agua a Nibu. En la bolsa: ${cantidad}.">${ficha}</button></li>`;
+      }
+      return `<li class="ficha-bolsa">${ficha}</li>`;
     }).join("");
     return this.#panel(`<h2>Bolsa de Nibu</h2>
       <h3 id="alimentos-bolsa">Alimentos</h3>

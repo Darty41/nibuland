@@ -173,8 +173,11 @@ class Partida {
   }
 
   hidratar() {
+    if (!this.ingredientes("agua") || this.#nibu.hidratacion >= 100) return false;
+    this.#ingredientes.agua--;
     this.#nibu.hidratar();
     this.#recordar("Una pausa para tomar agua");
+    return true;
   }
 
   absorberEnergia() {
