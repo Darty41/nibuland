@@ -283,8 +283,14 @@ dialog::backdrop {background:#23152499}
   .burbujas span:nth-child(7) {--x:64.1%; --y:57%; --tamano:5.13cqw}
   .acciones {top:62%; grid-template-columns:repeat(3,max-content); gap:.45em}
   .decorado {--alto-boton:clamp(34px,11.3cqw,45px); font-size:clamp(12px,4cqw,17px); padding-inline:.35em}
-  .libro-album {width:99%; min-height:43cqh}
-  .pagina-album {padding:19% 10%; font-size:clamp(11px,3.65cqw,16px)}
+  .libro-album {width:97%; aspect-ratio:auto; grid-template-columns:1fr; background:none}
+  .pagina-album {
+    width:64%; min-height:32cqh; padding:1.5em 1.8em;
+    font-size:clamp(11px,3.65cqw,16px);
+    background:url("../assets/libro-original.png") left center/200% 100% no-repeat;
+  }
+  .pagina-album:first-child {justify-self:end}
+  .pagina-album:last-child {justify-self:start; background-position:right center}
   .entrada-recuerdo {padding:.3em .1em; line-height:1.15}
   .actividad-info {top:16%}
   .dialogo {bottom:4%}
