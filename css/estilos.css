@@ -99,7 +99,12 @@ button:disabled {opacity:.55; cursor:default}
 .acciones {top:64%; display:flex; flex-wrap:wrap; justify-content:center; gap:.7em; width:min(32em,48%);}
 .dialogo {bottom:3%; display:flex; align-items:center; gap:.8em; width:min(29em,61%);}
 .dialogo .retrato-original {width:5.7em; height:5.7em; object-fit:contain}
-.dialogo p {margin:0; flex:1; min-height:5em; font-size:.92em}
+.dialogo p {
+  margin:0; flex:1; min-height:5em; font-size:.92em;
+  background:none; box-shadow:none; border:6px solid transparent;
+  border-image:url("../assets/dialogo-illustrator.png") 6 fill stretch;
+  padding:.65em .75em;
+}
 [data-vista="cultivo"] .dialogo,[data-vista="alquimia"] .dialogo {bottom:12%}
 .volver {position:absolute; left:5%; bottom:5%}
 .bolsa-huerto {position:absolute; right:5%; bottom:5%}
