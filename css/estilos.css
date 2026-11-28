@@ -27,7 +27,7 @@ canvas,img {image-rendering:pixelated}
 }
 @keyframes flotar {to {translate:0 -5px}}
 #mundo[data-vista="portada"] #nibu {top:27%}
-#mundo[data-vista="cultivo"] #nibu {top:31%}
+#mundo[data-vista="cultivo"] #nibu {top:auto; bottom:36%; width:12%; animation:none}
 #mundo[data-vista="album"] #nibu {visibility:hidden}
 #interfaz {position:absolute; inset:0; z-index:2; font-size:clamp(12px,1.2cqw,24px)}
 h1 {
@@ -100,6 +100,7 @@ button:disabled {opacity:.55; cursor:default}
 .dialogo {bottom:3%; display:flex; align-items:center; gap:.8em; width:min(29em,61%);}
 .dialogo .retrato-original {width:5.7em; height:5.7em; object-fit:contain}
 .dialogo p {margin:0; flex:1; min-height:5em; font-size:.92em}
+[data-vista="cultivo"] .dialogo,[data-vista="alquimia"] .dialogo {bottom:12%}
 .volver {position:absolute; left:5%; bottom:5%}
 .bolsa-huerto {position:absolute; right:5%; bottom:5%}
 .parcela-huerto {top:66%; display:flex; align-items:center; justify-content:center; gap:.65em}
@@ -171,7 +172,7 @@ dialog::backdrop {background:#23152499}
 .objeto {border:1px solid transparent; background:transparent; box-shadow:none; font-size:clamp(25px,3.5cqw,68px); padding:.1em .23em}
 .objeto:hover,.objeto[aria-pressed="true"] {background:#f6b9cf; border-color:#c1708c}
 .objeto img,.premio-alquimia img {display:block; width:1.1em; height:1.1em; object-fit:contain}
-.mesa-alquimia {top:59%; display:grid; justify-items:center; gap:.65em}
+.mesa-alquimia {top:49%; left:59%; display:grid; justify-items:center; gap:.65em}
 .ingredientes {display:flex; gap:.35em}
 .cantidad-ingrediente {display:block; text-align:center; font-size:.38em; font-weight:700}
 .recoleccion-objetos {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem}
@@ -189,8 +190,8 @@ dialog::backdrop {background:#23152499}
 [data-vista="limpiar"] progress {width:min(10em,30cqw); accent-color:#ce5e87; vertical-align:middle}
 .caldero {display:block; width:4.2em; height:3.4em}
 .caldero img {width:100%; height:100%; object-fit:contain}
-.mandos-alquimia {top:46%; width:min(32em,75%); display:flex; justify-content:space-between}
-[data-vista="alquimia"] #nibu {top:14%; width:12%}
+.mandos-alquimia {bottom:4%; width:min(32em,90%); display:flex; justify-content:center; gap:.6em}
+[data-vista="alquimia"] #nibu {top:auto; bottom:26%; left:31%; width:10%; animation:none}
 .receta {
   display:flex; align-items:center; justify-content:center;
   gap:clamp(.35rem,2vw,1rem); padding:.35em 0;
@@ -236,7 +237,7 @@ dialog::backdrop {background:#23152499}
   h1.con-logo {top:16%}
   h1.con-logo img {width:62%}
   #nibu,#mundo[data-vista="portada"] #nibu {width:29%; top:35%}
-  #mundo[data-vista="cultivo"] #nibu {top:34%}
+  #mundo[data-vista="cultivo"] #nibu {bottom:52%; width:27%}
   .portada {top:62%}
   .acciones {width:92%; top:61%}
   .dialogo {width:91%; bottom:9%}
@@ -266,10 +267,10 @@ dialog::backdrop {background:#23152499}
   .actividad-info {top:16%}
   .dialogo {bottom:4%}
   .siguiente {right:7%; bottom:19%}
-  .mesa-alquimia {top:63%}
-  .mandos-alquimia {top:51%; width:95%; justify-content:center; gap:.22em}
+  .mesa-alquimia {top:61%; left:64%}
+  .mandos-alquimia {bottom:2%; width:95%; gap:.22em}
   .mandos-alquimia .decorado {--alto-boton:36px; font-size:clamp(11px,3.6cqw,15px); padding-inline:.18em}
-  [data-vista="alquimia"] #nibu {top:28%; width:29%}
+  [data-vista="alquimia"] #nibu {bottom:27%; left:22%; width:24%}
   [data-vista="resultado-alquimia"] #nibu {top:45%}
   [data-vista="descanso"] #nibu {left:65.5%; top:56.5%; width:23%}
   [data-vista="buenos-dias"] #nibu {top:49%; left:60%}
